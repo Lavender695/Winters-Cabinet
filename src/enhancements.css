@@ -1,0 +1,233 @@
+/* The study fits a desktop viewport; longer dossiers remain scrollable. */
+html {
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+.chapter-nav::-webkit-scrollbar,
+.palette::-webkit-scrollbar {
+  display: none;
+}
+
+.chapter-nav,
+.palette {
+  scrollbar-width: none;
+}
+
+.page-projects .chapter-nav,
+.page-garden .chapter-nav,
+.page-laboratory .chapter-nav,
+.page-about .chapter-nav,
+.page-life .chapter-nav,
+.page-ask .chapter-nav,
+.page-contact .chapter-nav {
+  position: sticky;
+  top: 0;
+  z-index: 8;
+  backdrop-filter: blur(12px);
+}
+
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 30;
+  transform-origin: left center;
+  background: linear-gradient(90deg, #f8f2de, #d7bd85 62%, #eef4ed);
+  box-shadow: 0 0 12px rgba(238, 232, 198, .6);
+  pointer-events: none;
+}
+
+.cursor-stardust {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+@media (min-width: 701px) and (min-height: 720px) {
+  .page-home {
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .page-home .site-header,
+  .page-home .chapter-nav {
+    flex: none;
+  }
+
+  .page-home .home-main {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    padding-top: clamp(12px, 2.2vh, 28px);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .page-home .home-overline {
+    font-size: 9px;
+  }
+
+  .page-home .home-title {
+    font-size: clamp(58px, min(6vw, 9vh), 100px);
+    margin: 4px 0 2px;
+  }
+
+  .page-home .home-subtitle {
+    font-size: 11px;
+    line-height: 1.65;
+    margin: 4px 0 0;
+  }
+
+  .page-home .desk-scene {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    margin-top: 6px;
+  }
+
+  .page-home .site-footer {
+    display: none;
+  }
+
+  .page-home .reading-progress {
+    display: none;
+  }
+
+  .page-home .home-bottom {
+    height: 45px;
+    flex: none;
+    padding: 3px 2% 5px;
+  }
+
+  .page-home .home-bottom button {
+    padding: 9px 16px;
+  }
+
+  .page-home .scene-caption {
+    display: none;
+  }
+
+  .page-home .object-dossier {
+    width: min(21%, 29vh);
+    left: 3%;
+    top: 0;
+  }
+
+  .page-home .object-book {
+    width: min(21%, 29vh);
+    right: 4%;
+    top: 0;
+  }
+
+  .page-home .object-envelope {
+    width: min(21%, 31vh);
+    left: 5%;
+    bottom: 1%;
+  }
+
+  .page-home .object-label {
+    min-width: 130px;
+    padding: 8px 11px;
+  }
+
+  .page-home .object-label strong {
+    font-size: 19px;
+  }
+
+  .page-home .object-book .object-label {
+    left: 48%;
+    bottom: 1%;
+  }
+
+  .page-home .center-letter {
+    width: 39%;
+    height: min(85%, 425px);
+    min-height: 0;
+    left: 30.5%;
+    top: 6%;
+    padding: clamp(16px, 2.4vh, 25px) 5% 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    overflow: hidden;
+  }
+
+  .page-home .letter-monogram {
+    font-size: clamp(52px, 8vh, 78px);
+    margin: 4px 0 1px;
+  }
+
+  .page-home .center-letter p {
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 7px 0;
+  }
+
+  .page-home .center-letter .letter-greeting {
+    font-size: 25px !important;
+    margin: 5px 0 !important;
+  }
+
+  .page-home .letter-signature {
+    font-size: 29px;
+  }
+
+  .page-home .botanical {
+    z-index: 1;
+    width: min(13%, 18vh);
+    right: 0;
+    bottom: -7%;
+    opacity: .8;
+  }
+
+  .page-home .scene-ticket {
+    width: 154px;
+    height: 68px;
+    padding: 9px 12px;
+  }
+
+  .page-home .scene-ticket strong {
+    font-size: 17px;
+    margin: 2px 0;
+  }
+
+  .page-home .ticket-lab {
+    right: 3%;
+    bottom: 21%;
+  }
+
+  .page-home .ticket-life {
+    right: 18%;
+    bottom: 2%;
+  }
+}
+
+@media (max-width: 700px), (max-height: 719px) {
+  .page-home {
+    height: auto;
+    overflow: visible;
+  }
+}
+
+@media (max-width: 700px) {
+  .page-home .chapter-nav {
+    position: sticky;
+    top: 0;
+    z-index: 8;
+    backdrop-filter: blur(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce), (hover: none) {
+  .cursor-stardust {
+    display: none;
+  }
+}

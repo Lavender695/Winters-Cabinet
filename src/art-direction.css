@@ -1,0 +1,408 @@
+/* Die-cut ephemera and a warmer Art Nouveau layer for the archive. */
+:root {
+  --rose-ink: #a77f88;
+  --sage-ink: #788f80;
+  --old-gold: #b69a69;
+}
+
+.site {
+  overflow-x: clip;
+}
+
+.header-center,
+.chapter-nav button,
+.home-overline,
+.home-bottom,
+.interior-kicker {
+  font-size: 11px;
+}
+
+.home-title {
+  letter-spacing: -.045em;
+}
+
+.chapter-nav button {
+  font-size: 12px;
+}
+
+.home-subtitle {
+  font-size: 15px;
+}
+
+.object-label {
+  min-width: 175px;
+  padding: 14px 22px 15px;
+  border: 0;
+  box-shadow: none;
+  background: url('/assets/stamp-paper.svg') center / 100% 100% no-repeat;
+  filter: drop-shadow(3px 6px 5px rgba(48, 69, 75, .32));
+}
+
+.object-label b {
+  color: var(--rose-ink);
+  font-size: 10px;
+}
+
+.object-label strong {
+  font-size: 27px;
+}
+
+.object-label small {
+  color: #647d77;
+  font-size: 10px;
+}
+
+.scene-ticket {
+  width: 205px;
+  height: 94px;
+  padding: 16px 21px;
+  border: 0;
+  background: url('/assets/ticket-paper.svg') center / 100% 100% no-repeat;
+  box-shadow: none;
+  filter: drop-shadow(4px 7px 5px rgba(48, 69, 75, .3));
+}
+
+.scene-ticket span {
+  color: var(--rose-ink);
+  font-size: 9px;
+}
+
+.scene-ticket strong {
+  color: #38586a;
+  font-size: 24px;
+}
+
+.scene-ticket small {
+  color: #668070;
+  font-size: 9px;
+}
+
+.home-bottom button,
+.paper-links a,
+.simple-paper a {
+  border-color: var(--old-gold);
+  background: #f5eee2;
+  color: #3f6170;
+  clip-path: polygon(0 0, 100% 0, 100% 16%, 97% 50%, 100% 84%, 100% 100%, 0 100%, 0 84%, 3% 50%, 0 16%);
+}
+
+.home-bottom button:hover,
+.paper-links a:hover,
+.simple-paper a:hover {
+  background: #f0e2d9;
+}
+
+.site:not(.page-home) {
+  background-image:
+    radial-gradient(ellipse at 5% 72%, rgba(169, 120, 132, .27), transparent 30%),
+    radial-gradient(ellipse at 92% 87%, rgba(122, 150, 126, .28), transparent 32%),
+    linear-gradient(to bottom, transparent 0, transparent 350px, #b9c9c7 730px, #b2c2c2 100%),
+    url('/assets/desk.webp');
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% auto;
+  background-position: center top;
+  background-repeat: no-repeat;
+}
+
+.interior {
+  position: relative;
+  isolation: isolate;
+}
+
+.projects-page::before,
+.projects-page::after,
+.simple-page::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  background: url('/assets/art-nouveau-hellebore.webp') center / contain no-repeat;
+  filter: drop-shadow(2px 6px 8px rgba(65, 81, 75, .2));
+}
+
+.projects-page::before {
+  width: 310px;
+  height: 465px;
+  left: -118px;
+  top: 820px;
+  transform: rotate(-10deg);
+  opacity: .83;
+}
+
+.projects-page::after {
+  width: 290px;
+  height: 435px;
+  right: -120px;
+  bottom: 70px;
+  transform: scaleX(-1) rotate(-11deg);
+  opacity: .68;
+}
+
+.simple-page::after {
+  width: 260px;
+  height: 390px;
+  right: -105px;
+  bottom: -5px;
+  opacity: .7;
+}
+
+.interior-heading p,
+.simple-paper p {
+  font-size: 15px;
+}
+
+.archive-index {
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  transform: none;
+}
+
+.index-heading {
+  color: #42616a;
+  border-color: rgba(88, 110, 108, .38);
+  font-size: 10px;
+}
+
+.archive-index button {
+  width: 95%;
+  min-height: 114px;
+  margin: 12px auto;
+  padding: 21px 24px 20px;
+  border: 0;
+  background: #faf4e9 url('/assets/stamp-paper.svg') center / 100% 100% no-repeat;
+  background-blend-mode: multiply;
+  filter: drop-shadow(3px 6px 6px rgba(49, 73, 78, .23));
+  transition: transform .3s ease, filter .3s ease;
+}
+
+.archive-index button:nth-of-type(2) {
+  background-color: #e8eee7;
+  transform: translateX(9px) rotate(2deg);
+}
+
+.archive-index button:nth-of-type(3) {
+  background-color: #f4e9e9;
+  transform: translateX(-4px) rotate(-2deg);
+}
+
+.archive-index button:hover,
+.archive-index button.selected {
+  padding-left: 24px;
+  background-color: #fff9ec;
+  background-image: url('/assets/stamp-paper.svg');
+  filter: drop-shadow(6px 10px 8px rgba(49, 73, 78, .31));
+}
+
+.archive-index button strong {
+  font-size: 29px;
+}
+
+.archive-index button small {
+  color: var(--rose-ink);
+  font-size: 9px;
+}
+
+.archive-index button span {
+  font-size: 15px;
+}
+
+.archive-note {
+  margin-top: 24px;
+  padding: 20px 22px;
+  border-left: 1px solid var(--old-gold);
+  background: linear-gradient(90deg, rgba(247, 241, 224, .52), transparent);
+}
+
+.project-paper,
+.simple-paper {
+  border-color: #d7bc9a;
+  background: #f6f0e6;
+}
+
+.project-paper:before,
+.simple-paper:before {
+  border-color: #c5aa8b;
+}
+
+.paper-title {
+  position: relative;
+}
+
+.paper-title::before {
+  content: '';
+  position: absolute;
+  right: 2%;
+  top: -30px;
+  width: 170px;
+  aspect-ratio: 1;
+  border: 1px solid rgba(173, 142, 106, .48);
+  border-radius: 50%;
+  box-shadow: 0 0 0 9px rgba(173, 142, 106, .09), inset 0 0 0 10px rgba(173, 142, 106, .08);
+  pointer-events: none;
+}
+
+.paper-title h2 {
+  position: relative;
+  font-size: clamp(52px, 5.3vw, 78px);
+}
+
+.project-summary {
+  font-size: 16px;
+}
+
+.project-paper section p,
+.project-paper li {
+  font-size: 14px;
+  line-height: 2;
+}
+
+.project-paper h3 {
+  font-size: 34px;
+}
+
+.reflection {
+  border-left-color: var(--rose-ink);
+  background: linear-gradient(110deg, #f3e8e4, #e8eee8);
+  clip-path: polygon(0 0, 100% 0, 100% 92%, 98% 100%, 0 100%);
+}
+
+.simple-paper {
+  border-radius: 45% 45% 2px 2px / 40px 40px 2px 2px;
+}
+
+.simple-paper:before {
+  border-radius: 45% 45% 2px 2px / 31px 31px 2px 2px;
+}
+
+@media (min-width: 701px) and (min-height: 720px) {
+  .page-home .home-overline {
+    font-size: 11px;
+  }
+
+  .page-home .home-title {
+    font-size: clamp(76px, min(7.5vw, 11vh), 112px);
+  }
+
+  .page-home .home-subtitle {
+    font-size: 14px;
+  }
+
+  .page-home .object-dossier,
+  .page-home .object-book {
+    width: min(26%, 38vh);
+  }
+
+  .page-home .object-envelope {
+    width: min(26%, 39vh);
+  }
+
+  .page-home .object-label {
+    min-width: 160px;
+    padding: 11px 18px 12px;
+  }
+
+  .page-home .object-label strong {
+    font-size: 23px;
+  }
+
+  .page-home .object-dossier .object-label {
+    left: 34%;
+    bottom: 27%;
+    transform: rotate(-4deg);
+  }
+
+  .page-home .object-book .object-label {
+    left: 50%;
+    bottom: 29%;
+  }
+
+  .page-home .center-letter {
+    width: 42%;
+    left: 29%;
+    height: min(91%, 460px);
+    top: 4%;
+    padding-inline: 5.5%;
+  }
+
+  .page-home .center-letter p {
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .page-home .center-letter .letter-greeting {
+    font-size: 30px !important;
+  }
+
+  .page-home .letter-monogram {
+    font-size: clamp(68px, 9vh, 85px);
+  }
+
+  .page-home .scene-ticket {
+    width: 185px;
+    height: 82px;
+    padding: 12px 18px;
+  }
+
+  .page-home .scene-ticket strong {
+    font-size: 21px;
+  }
+
+  .page-home .ticket-life {
+    right: 15%;
+  }
+}
+
+@media (max-width: 700px) {
+  .object-label {
+    padding: 11px 16px;
+  }
+
+  .object-label strong {
+    font-size: 20px;
+  }
+
+  .scene-ticket {
+    width: 169px;
+    height: 76px;
+    padding: 11px 16px;
+  }
+
+  .scene-ticket strong {
+    font-size: 19px;
+  }
+
+  .projects-page::before,
+  .projects-page::after {
+    width: 175px;
+    height: 260px;
+    opacity: .38;
+  }
+
+  .projects-page::before {
+    left: -78px;
+    top: 1050px;
+  }
+
+  .projects-page::after {
+    right: -86px;
+  }
+
+  .archive-index button {
+    min-height: 95px;
+  }
+
+  .paper-title::before {
+    width: 100px;
+    right: -4%;
+  }
+
+  .paper-title h2 {
+    font-size: 49px;
+  }
+
+  .project-paper section p,
+  .project-paper li {
+    font-size: 13px;
+  }
+}

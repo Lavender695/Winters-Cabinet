@@ -1,0 +1,93 @@
+/* A shorter masthead gives the desk the visual center. Birthstone stays on display text. */
+.site-header {
+  height: 60px;
+  padding-inline: 3.5%;
+}
+
+.wordmark-w {
+  font-size: 46px;
+}
+
+.chapter-nav {
+  height: 44px;
+}
+
+.home-title em,
+.interior h1 em {
+  font-family: "Birthstone", "Cormorant Garamond", cursive;
+  font-style: normal;
+  font-size: 1.18em;
+  font-weight: 400;
+  letter-spacing: -.01em;
+  line-height: .72;
+  color: #f8f2e8;
+  text-shadow: 1px 2px 1px #637f8a, 0 0 16px rgba(53, 83, 98, .24);
+}
+
+.script-label {
+  font: 48px/.9 "Birthstone", "Ma Shan Zheng", cursive;
+  color: #fff7e8;
+  text-shadow: 1px 2px 2px #718a94;
+}
+
+.letter-signature {
+  font-family: "Birthstone", "Ma Shan Zheng", cursive;
+  font-size: 44px;
+  line-height: .95;
+}
+
+.letter-greeting {
+  font: 42px/.95 "Birthstone", "Cormorant Garamond", cursive !important;
+  letter-spacing: .01em !important;
+}
+
+.opened-letter h2,
+.about-paper h2 {
+  font: 54px/1 "Birthstone", "Cormorant Garamond", cursive;
+}
+
+@media (min-width: 701px) and (min-height: 720px) {
+  .page-home .home-main {
+    padding-top: clamp(6px, 1.1vh, 13px);
+  }
+
+  .page-home .desk-scene {
+    transform: translateY(-15px);
+  }
+
+  .page-home .center-letter .letter-greeting {
+    font-size: 40px !important;
+    margin: 0 !important;
+  }
+
+  .page-home .letter-signature {
+    font-size: 41px;
+  }
+}
+
+@media (max-width: 700px) {
+  .site-header {
+    height: 58px;
+  }
+
+  .wordmark-w {
+    font-size: 40px;
+  }
+
+  .chapter-nav {
+    height: 42px;
+  }
+
+  .home-title em,
+  .interior h1 em {
+    font-size: 1.1em;
+  }
+
+  .script-label {
+    font-size: 42px;
+  }
+
+  .letter-greeting {
+    font-size: 38px !important;
+  }
+}

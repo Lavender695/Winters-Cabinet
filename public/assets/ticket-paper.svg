@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f9f4e9"/>
+      <stop offset="1" stop-color="#e9eee6"/>
+    </linearGradient>
+  </defs>
+  <path d="M13 4 Q100 -1 187 4 L196 14 Q188 20 196 26 Q188 32 196 38 Q188 44 196 50 Q188 56 196 62 Q188 68 196 74 Q188 80 196 86 L187 96 Q100 101 13 96 L4 86 Q12 80 4 74 Q12 68 4 62 Q12 56 4 50 Q12 44 4 38 Q12 32 4 26 Q12 20 4 14 Z" fill="url(#paper)" stroke="#899d8d" stroke-width="2"/>
+  <path d="M17 15 Q100 11 183 15 L183 85 Q100 89 17 85 Z" fill="none" stroke="#c2a277" stroke-width=".8" opacity=".8"/>
+  <path d="M26 24 H174" stroke="#b59092" stroke-width=".7" opacity=".65"/>
+</svg>
