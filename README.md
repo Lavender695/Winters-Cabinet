@@ -35,7 +35,7 @@ VITE_SITE_URL=https://<user>.github.io/<repo> npm run build
 - 独立邮票与票签轮廓、原创新艺术冬季花藤装饰
 - Ask Winter 的本地界面演示；不会发送或保存输入
 
-视觉决定、来源与后续工作见 [DESIGN.md](DESIGN.md)、[ASSETS.md](ASSETS.md)、[ROADMAP.md](ROADMAP.md)。
+视觉决定、来源与后续工作见 [DESIGN.md](DESIGN.md)、[ASSETS.md](ASSETS.md)、[ROADMAP.md](ROADMAP.md)。工程侧的问题诊断、量化收益、取舍与验证方式见 [ENGINEERING-LOG.md](ENGINEERING-LOG.md)。
 
 ## 截图
 

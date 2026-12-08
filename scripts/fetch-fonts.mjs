@@ -24,8 +24,15 @@ const FAMILIES = [
 /** We only keep the plain latin subset; CJK falls back to the system serif stack. */
 const KEEP_SUBSET = 'latin'
 
-function slugFor(family, weight, style) {
-  return `${family}-${weight}${style === 'italic' ? 'i' : ''}.woff2`
+function slugFor(family, style, minWeight, maxWeight) {
+  const suffix = minWeight === maxWeight ? `${minWeight}` : `${minWeight}-${maxWeight}`
+  return `${family}-${suffix}${style === 'italic' ? 'i' : ''}.woff2`
+}
+
+/** Google serves one variable file for several weights; read both "500" and "400 600". */
+function weightRange(weight) {
+  const parts = weight.trim().split(/\s+/).map(Number)
+  return [Math.min(...parts), Math.max(...parts)]
 }
 
 async function fetchCss(query) {
@@ -65,23 +72,38 @@ async function main() {
     )
     if (faces.length === 0) throw new Error(`no ${KEEP_SUBSET} subset for ${family.slug}`)
 
+    // Google returns one variable-font file for several weights. Grouping by URL
+    // keeps a single file and a single font-weight range instead of N duplicates.
+    const groups = new Map()
     for (const face of faces) {
-      const fileName = slugFor(family.slug, face.weight, face.style)
-      const response = await fetch(face.src, { headers: { 'User-Agent': UA } })
-      if (!response.ok) throw new Error(`${face.src} -> HTTP ${response.status}`)
+      const [min, max] = weightRange(face.weight)
+      const existing = groups.get(face.src)
+      if (existing) {
+        existing.min = Math.min(existing.min, min)
+        existing.max = Math.max(existing.max, max)
+      } else {
+        groups.set(face.src, { face, min, max })
+      }
+    }
+
+    for (const [src, group] of groups) {
+      const fileName = slugFor(family.slug, group.face.style, group.min, group.max)
+      const response = await fetch(src, { headers: { 'User-Agent': UA } })
+      if (!response.ok) throw new Error(`${src} -> HTTP ${response.status}`)
       const bytes = Buffer.from(await response.arrayBuffer())
       await writeFile(path.join(FONT_DIR, fileName), bytes)
-      report.push(`${fileName.padEnd(34)} ${String(Math.round(bytes.length / 1024)).padStart(3)} KB  ${face.family} ${face.weight} ${face.style}`)
+      const weight = group.min === group.max ? `${group.min}` : `${group.min} ${group.max}`
+      report.push(`${fileName.padEnd(34)} ${String(Math.round(bytes.length / 1024)).padStart(3)} KB  ${group.face.family} ${weight} ${group.face.style}`)
 
       blocks.push(
         [
           '@font-face {',
-          `  font-family: '${face.family}';`,
-          `  font-style: ${face.style};`,
-          `  font-weight: ${face.weight};`,
+          `  font-family: '${group.face.family}';`,
+          `  font-style: ${group.face.style};`,
+          `  font-weight: ${weight};`,
           '  font-display: swap;',
           `  src: url('./assets/fonts/${fileName}') format('woff2');`,
-          face.unicodeRange ? `  unicode-range: ${face.unicodeRange};` : null,
+          group.face.unicodeRange ? `  unicode-range: ${group.face.unicodeRange};` : null,
           '}',
         ]
           .filter(Boolean)

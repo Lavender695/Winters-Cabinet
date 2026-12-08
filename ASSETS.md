@@ -54,18 +54,17 @@
 
 字体不再从 `fonts.googleapis.com` 加载。`scripts/fetch-fonts.mjs` 取回 latin 子集的 woff2 并生成 `src/fonts.css`，中文由系统衬线栈承担（`Songti SC` / `Noto Serif CJK SC` / `Source Han Serif SC` / `SimSun`），因此不含 CJK Web 字体：
 
-| File | Family | Weight / style | Size |
-| --- | --- | --- | --- |
-| `src/assets/fonts/birthstone-400.woff2` | Birthstone | 400 normal | 33 KB |
-| `src/assets/fonts/cormorant-garamond-400.woff2` | Cormorant Garamond | 400 normal | 37 KB |
-| `src/assets/fonts/cormorant-garamond-400i.woff2` | Cormorant Garamond | 400 italic | 23 KB |
-| `src/assets/fonts/cormorant-garamond-500.woff2` | Cormorant Garamond | 500 normal | 37 KB |
-| `src/assets/fonts/cormorant-garamond-600.woff2` | Cormorant Garamond | 600 normal | 37 KB |
-| `src/assets/fonts/libre-baskerville-400.woff2` | Libre Baskerville | 400 normal | 33 KB |
-| `src/assets/fonts/libre-baskerville-400i.woff2` | Libre Baskerville | 400 italic | 21 KB |
-| `src/assets/fonts/libre-baskerville-700.woff2` | Libre Baskerville | 700 normal | 33 KB |
-| `src/assets/fonts/dm-mono-400.woff2` | DM Mono | 400 normal | 14 KB |
-| `src/assets/fonts/dm-mono-500.woff2` | DM Mono | 500 normal | 15 KB |
+| File | Family | Declared weight / style | Size | Notes |
+| --- | --- | --- | --- | --- |
+| `src/assets/fonts/birthstone-400.woff2` | Birthstone | 400 normal | 33 KB | 静态单字重 |
+| `src/assets/fonts/cormorant-garamond-400-600.woff2` | Cormorant Garamond | 400–600 normal | 37 KB | 变量字体，一个文件覆盖三个字重 |
+| `src/assets/fonts/cormorant-garamond-400i.woff2` | Cormorant Garamond | 400 italic | 23 KB | 静态 |
+| `src/assets/fonts/libre-baskerville-400-700.woff2` | Libre Baskerville | 400–700 normal | 33 KB | 变量字体，一个文件覆盖 400 与 700 |
+| `src/assets/fonts/libre-baskerville-400i.woff2` | Libre Baskerville | 400 italic | 21 KB | 静态 |
+| `src/assets/fonts/dm-mono-400.woff2` | DM Mono | 400 normal | 14 KB | 静态 |
+| `src/assets/fonts/dm-mono-500.woff2` | DM Mono | 500 normal | 15 KB | 静态 |
+
+合计 7 个文件、176 KB。Google 对 Cormorant Garamond 与 Libre Baskerville 的常规体返回的是**变量字体**（WOFF2 表目录里含 `fvar`/`gvar`/`avar`/`HVAR`），同一 URL 覆盖多个字重；脚本按 URL 归并后只存一份，并在 `@font-face` 里声明字重范围（`font-weight: 400 600`），而不是为每个字重各存一份相同的字节。
 
 这些字族均为 SIL Open Font License 1.1，可自托管与再分发；授权文本见各字族的 Google Fonts 仓库。`Ma Shan Zheng` 已移除：它原本只作为 cursive 栈的中文兜底，而站点里使用该栈的文本全部是英文，从未真正触发过中文回退。
 
