@@ -22,16 +22,54 @@
 
 | File | Origin | Prompt / source | Status |
 | --- | --- | --- | --- |
-| `public/assets/desk.webp` | 官方内置 imagegen | Prompt A | 已生成、转 WebP |
-| `public/assets/envelope.webp` | 官方内置 imagegen | Prompt B | 已生成、转 WebP，保留透明通道 |
-| `public/assets/dossier.webp` | 官方内置 imagegen | Prompt C | 已生成、转 WebP，保留透明通道 |
-| `public/assets/hellebore.webp` | 官方内置 imagegen | Prompt D | 已生成、转 WebP，保留透明通道 |
-| `public/assets/notebook.webp` | 官方内置 imagegen | Prompt E | 已生成、转 WebP，保留透明通道 |
-| `public/assets/art-nouveau-hellebore.webp` | 官方内置 imagegen | Prompt F | 已生成、转 WebP，保留透明通道 |
-| `public/assets/stamp-paper.svg` | 本项目原创 SVG | 模切邮票边、玫瑰色外线、旧金色内线 | 已完成 |
-| `public/assets/ticket-paper.svg` | 本项目原创 SVG | 票签齿边、鼠尾草绿外线、旧金色内线 | 已完成 |
+| `src/assets/desk.webp` | 官方内置 imagegen | Prompt A | 已生成、转 WebP |
+| `src/assets/envelope.webp` | 官方内置 imagegen | Prompt B | 已生成、转 WebP，保留透明通道 |
+| `src/assets/dossier.webp` | 官方内置 imagegen | Prompt C | 已生成、转 WebP，保留透明通道 |
+| `src/assets/hellebore.webp` | 官方内置 imagegen | Prompt D | 已生成、转 WebP，保留透明通道 |
+| `src/assets/notebook.webp` | 官方内置 imagegen | Prompt E | 已生成、转 WebP，保留透明通道 |
+| `src/assets/art-nouveau-hellebore.webp` | 官方内置 imagegen | Prompt F | 已生成、转 WebP，保留透明通道 |
+| `src/assets/stamp-paper.svg` | 本项目原创 SVG | 模切邮票边、玫瑰色外线、旧金色内线 | 已完成 |
+| `src/assets/ticket-paper.svg` | 本项目原创 SVG | 票签齿边、鼠尾草绿外线、旧金色内线 | 已完成 |
+| `public/favicon.svg` | 本项目原创 SVG | 纸片 + 衬线 W + 旧金/旧玫瑰双线 | 已完成 |
+| `public/og.jpg` | `previews/home-desktop.png` 裁切 | 1200×630，由脚本生成 | 已完成 |
 
-图像均于 2026-12-08 生成。原始 PNG 位于 Codex 的 `generated_images/01a25559-2ca0-76e2-86ad-2bd09e65d9bb`，网站使用项目内的 WebP 副本。参考项目 [Trianon](https://github.com/qimingjiu/Trianon) 仅作美术与交互研究，未复制其素材。页面字体来自 Google Fonts 的 Birthstone、Cormorant Garamond、Libre Baskerville、DM Mono 和 Ma Shan Zheng；[Birthstone 源码与 OFL 许可](https://github.com/googlefonts/birthstone) 可公开查阅。上线前应按目标部署环境复核字体加载策略。
+素材已从 `public/assets` 移入 `src/assets`，改为构建期导入（`src/assets/images.ts`），这样 `vite.config.ts` 的相对 `base` 能正确改写资源地址，站点可部署在任意子路径下。
+
+### Generated derivatives
+
+响应式变体由 `scripts/make-responsive-images.py`（Pillow，quality 80，method 6）生成，随源图一起放入 `src/assets`：
+
+| Source | Derivatives | Why |
+| --- | --- | --- |
+| `dossier.webp` (1219×1290) | `dossier-400`, `dossier-800` | 首页物件约 311–375 CSS px 宽 |
+| `notebook.webp` (1230×1278) | `notebook-400`, `notebook-800` | 同上 |
+| `envelope.webp` (1536×1024) | `envelope-400`, `envelope-800` | 同上 |
+| `hellebore.webp` (1024×1536) | `hellebore-400` | 最大显示约 180 CSS px，400w 已覆盖 2x |
+| `desk.webp` (1672×941) | `desk-900` | ≤700px 视口用 900w 底图（42 KB 取代 218 KB） |
+| `art-nouveau-hellebore.webp` (1024×1536) | `…-400`, `…-620` | 桌面装饰 310×465，手机 175×260 |
+
+变体只在浏览器按 `srcset`/`sizes` 或媒体查询选中时才下载；原图仍作为最大候选保留给高像素比屏幕。
+
+### Self-hosted fonts
+
+字体不再从 `fonts.googleapis.com` 加载。`scripts/fetch-fonts.mjs` 取回 latin 子集的 woff2 并生成 `src/fonts.css`，中文由系统衬线栈承担（`Songti SC` / `Noto Serif CJK SC` / `Source Han Serif SC` / `SimSun`），因此不含 CJK Web 字体：
+
+| File | Family | Weight / style | Size |
+| --- | --- | --- | --- |
+| `src/assets/fonts/birthstone-400.woff2` | Birthstone | 400 normal | 33 KB |
+| `src/assets/fonts/cormorant-garamond-400.woff2` | Cormorant Garamond | 400 normal | 37 KB |
+| `src/assets/fonts/cormorant-garamond-400i.woff2` | Cormorant Garamond | 400 italic | 23 KB |
+| `src/assets/fonts/cormorant-garamond-500.woff2` | Cormorant Garamond | 500 normal | 37 KB |
+| `src/assets/fonts/cormorant-garamond-600.woff2` | Cormorant Garamond | 600 normal | 37 KB |
+| `src/assets/fonts/libre-baskerville-400.woff2` | Libre Baskerville | 400 normal | 33 KB |
+| `src/assets/fonts/libre-baskerville-400i.woff2` | Libre Baskerville | 400 italic | 21 KB |
+| `src/assets/fonts/libre-baskerville-700.woff2` | Libre Baskerville | 700 normal | 33 KB |
+| `src/assets/fonts/dm-mono-400.woff2` | DM Mono | 400 normal | 14 KB |
+| `src/assets/fonts/dm-mono-500.woff2` | DM Mono | 500 normal | 15 KB |
+
+这些字族均为 SIL Open Font License 1.1，可自托管与再分发；授权文本见各字族的 Google Fonts 仓库。`Ma Shan Zheng` 已移除：它原本只作为 cursive 栈的中文兜底，而站点里使用该栈的文本全部是英文，从未真正触发过中文回退。
+
+图像均于 2026-12-08 生成。原始 PNG 位于 Codex 的 `generated_images/01a25559-2ca0-76e2-86ad-2bd09e65d9bb`，网站使用项目内的 WebP 副本。参考项目 [Trianon](https://github.com/qimingjiu/Trianon) 仅作美术与交互研究，未复制其素材。字体原取自 Google Fonts，现以 OFL 子集自托管于 `src/assets/fonts`，运行时不再请求外网；[Birthstone 源码与 OFL 许可](https://github.com/googlefonts/birthstone) 可公开查阅。新增素材或字重的复现步骤见本节脚本，脚本本身即来源记录。
 
 ### Final image prompts
 

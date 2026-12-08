@@ -9,7 +9,20 @@ npm install
 npm run dev
 ```
 
-浏览器打开 `http://localhost:5173/`。运行 `npm run build` 检查生产构建。
+浏览器打开 `http://localhost:5173/`。运行 `npm run build` 检查生产构建，`npm run check:dist` 会在本地起一个静态服务并逐个请求构建产物，确认资源路径与文件都在。
+
+## 部署
+
+构建产物使用相对路径，可放在任意子路径下。上线前设置站点绝对地址，否则社交卡片只有相对 URL：
+
+```bash
+VITE_SITE_URL=https://<user>.github.io/<repo> npm run build
+```
+
+## 维护脚本
+
+- `npm run images` — 从 `src/assets` 的源图生成响应式 WebP 变体与 `public/og.jpg`（需要 Python + Pillow）。
+- `npm run fonts` — 重新抓取 latin 子集字体并重写 `src/fonts.css`。
 
 ## 当前可体验
 

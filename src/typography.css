@@ -25,13 +25,13 @@
 }
 
 .script-label {
-  font: 48px/.9 "Birthstone", "Ma Shan Zheng", cursive;
+  font: 48px/.9 "Birthstone", cursive;
   color: #fff7e8;
   text-shadow: 1px 2px 2px #718a94;
 }
 
 .letter-signature {
-  font-family: "Birthstone", "Ma Shan Zheng", cursive;
+  font-family: "Birthstone", cursive;
   font-size: 44px;
   line-height: .95;
 }
