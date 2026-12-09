@@ -94,14 +94,90 @@
 }
 
 .site:not(.page-home) {
+  /* The colour fields are no longer background layers: they live in .ambience
+     below, so they can drift with a composited transform instead of forcing a
+     background repaint. */
   background-image:
-    radial-gradient(ellipse at 5% 72%, rgba(169, 120, 132, .27), transparent 30%),
-    radial-gradient(ellipse at 92% 87%, rgba(122, 150, 126, .28), transparent 32%),
     linear-gradient(to bottom, transparent 0, transparent 350px, #b9c9c7 730px, #b2c2c2 100%),
     var(--desk-img);
-  background-size: 100% 100%, 100% 100%, 100% 100%, 100% auto;
+  background-size: 100% 100%, 100% auto;
   background-position: center top;
   background-repeat: no-repeat;
+  position: relative;
+  isolation: isolate;
+}
+
+/* ── Drifting ambience behind the interior pages ───────────────────────────
+ * Below the desk photo the page used to settle into flat blue. Two very soft
+ * colour fields now drift on unrelated periods (34s / 43s), so the pair never
+ * visibly loops and never lines up into a pattern the eye can lock onto.
+ *
+ * The layer sits at z-index -1 inside the isolated .site, which means it paints
+ * above the page background but below every piece of content — nothing gets
+ * tinted, and only `transform` animates, so it never repaints the page.
+ * Alphas stay low on purpose: this should read as light in the room, not as a
+ * gradient the visitor is supposed to look at.
+ */
+.ambience {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ambience::before,
+.ambience::after {
+  content: '';
+  position: absolute;
+  width: 78vmax;
+  height: 78vmax;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+.ambience::before {
+  left: -22vmax;
+  top: 42%;
+  background: radial-gradient(circle, rgba(169, 120, 132, .2), rgba(169, 120, 132, .08) 46%, transparent 68%);
+  animation: ambience-drift-a 34s ease-in-out infinite alternate;
+}
+
+.ambience::after {
+  right: -18vmax;
+  top: 56%;
+  background: radial-gradient(circle, rgba(122, 150, 126, .18), rgba(122, 150, 126, .07) 48%, transparent 70%);
+  animation: ambience-drift-b 43s ease-in-out infinite alternate;
+}
+
+@keyframes ambience-drift-a {
+  from {
+    transform: translate3d(-2%, 0, 0) scale(1);
+  }
+
+  to {
+    transform: translate3d(4%, -7%, 0) scale(1.08);
+  }
+}
+
+@keyframes ambience-drift-b {
+  from {
+    transform: translate3d(2%, 3%, 0) scale(1.05);
+  }
+
+  to {
+    transform: translate3d(-5%, -6%, 0) scale(.97);
+  }
+}
+
+/* Same trap as the letter: the global rule only shortens animation-duration,
+ * which turns an endless animation into a flicker. Switch it off instead. */
+@media (prefers-reduced-motion: reduce) {
+  .ambience::before,
+  .ambience::after {
+    animation: none;
+    will-change: auto;
+  }
 }
 
 .interior {

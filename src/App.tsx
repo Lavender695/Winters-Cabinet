@@ -107,6 +107,7 @@ function App() {
 
   return <div className={`site page-${page}`}>
     <CursorStardust />
+    {page !== 'home' && <div className="ambience" aria-hidden="true" />}
     <div className="reading-progress" style={{ transform: `scaleX(${scrollProgress})` }} aria-hidden="true" />
     <header className="site-header">
       <a className="wordmark" href="#/home" aria-label="Winter's Cabinet 首页"><span className="wordmark-w">W</span><span className="wordmark-text">WINTER'S<br/><em>CABINET</em></span></a>
