@@ -411,3 +411,82 @@
     font-size: 13px;
   }
 }
+
+/* ── Hover backlight ───────────────────────────────────────────────────────
+ * `box-shadow` would draw a rounded rectangle, so the halo uses `drop-shadow`,
+ * which traces the PNG/WebP alpha channel and therefore follows each object's
+ * silhouette — clasp, ribbon and torn paper edge included.
+ *
+ * The resting state keeps a filter list of the SAME length with transparent
+ * colours: `filter` only interpolates between lists with matching function
+ * types, otherwise the glow would snap on instead of fading in and out.
+ *
+ * Tints come from DESIGN.md: mist blue for the dossier, champagne for the
+ * notebook, milk white with old rose for the envelope. Light is offset zero so
+ * it reads as light coming from behind the object, not as a second shadow.
+ * The contact shadow stays on `.object`, so the scene's grounding is unchanged.
+ */
+.object img {
+  filter:
+    drop-shadow(0 0 0 rgba(255, 248, 235, 0))
+    drop-shadow(0 0 0 rgba(174, 203, 219, 0));
+  transition: filter .6s cubic-bezier(.2, .8, .2, 1);
+  will-change: filter;
+}
+
+.object:hover img,
+.object:focus-visible img {
+  filter:
+    drop-shadow(0 0 7px var(--glow-core, rgba(255, 248, 235, .7)))
+    drop-shadow(0 0 30px var(--glow-bloom, rgba(174, 203, 219, .5)));
+}
+
+.object-dossier {
+  --glow-core: rgba(255, 249, 238, .72);
+  --glow-bloom: rgba(150, 189, 214, .52);
+}
+
+.object-book {
+  --glow-core: rgba(255, 246, 226, .74);
+  --glow-bloom: rgba(203, 175, 125, .44);
+}
+
+.object-envelope {
+  --glow-core: rgba(255, 243, 238, .7);
+  --glow-bloom: rgba(198, 166, 178, .44);
+}
+
+/* ── Ticket backlight ──────────────────────────────────────────────────────
+ * The two tickets (IV · EXPERIMENTS / VI · SMALL TREASURES) carry no <img>:
+ * their die-cut paper edge comes from ticket-paper.svg, which is transparent
+ * outside the shape. The same alpha-based drop-shadow therefore works on the
+ * button itself — still a three-entry list in both states so it interpolates,
+ * with the existing contact shadow as the third entry. Smaller radii than the
+ * objects because the tickets are much smaller.
+ */
+.scene-ticket {
+  filter:
+    drop-shadow(0 0 0 rgba(255, 248, 235, 0))
+    drop-shadow(0 0 0 rgba(174, 203, 219, 0))
+    drop-shadow(4px 7px 5px rgba(48, 69, 75, .3));
+  transition: transform .3s, filter .6s cubic-bezier(.2, .8, .2, 1);
+}
+
+.scene-ticket:hover,
+.scene-ticket:focus-visible {
+  filter:
+    drop-shadow(0 0 5px var(--glow-core, rgba(255, 248, 235, .7)))
+    drop-shadow(0 0 22px var(--glow-bloom, rgba(174, 203, 219, .48)))
+    drop-shadow(6px 10px 7px rgba(48, 69, 75, .34));
+}
+
+/* Sage for the laboratory ticket, warm brass for the collection ticket. */
+.ticket-lab {
+  --glow-core: rgba(255, 250, 238, .74);
+  --glow-bloom: rgba(150, 168, 140, .46);
+}
+
+.ticket-life {
+  --glow-core: rgba(255, 246, 228, .74);
+  --glow-bloom: rgba(198, 166, 120, .44);
+}
