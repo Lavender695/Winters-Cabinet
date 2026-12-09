@@ -9,7 +9,8 @@
     "preview": "vite preview --host 0.0.0.0",
     "check:dist": "node scripts/check-dist.mjs",
     "fonts": "node scripts/fetch-fonts.mjs",
-    "images": "python scripts/make-responsive-images.py"
+    "images": "python scripts/make-responsive-images.py",
+    "collection": "python scripts/build-collection.py"
   },
   "dependencies": {
     "react": "^19.2.0",

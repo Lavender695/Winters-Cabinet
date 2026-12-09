@@ -23,10 +23,12 @@ VITE_SITE_URL=https://<user>.github.io/<repo> npm run build
 
 - `npm run images` — 从 `src/assets` 的源图生成响应式 WebP 变体与 `public/og.jpg`（需要 Python + Pillow）。
 - `npm run fonts` — 重新抓取 latin 子集字体并重写 `src/fonts.css`。
+- `npm run collection` — 把 `art/collection/` 里的原图转成网页用图（600w / 1200w、剥掉 EXIF 与 GPS）并重写 `src/content/collection.ts`。命名规则见 `art/collection/README.md`。
 
 ## 当前可体验
 
 - 书房物件导航、拆信弹窗、Projects 三份卷宗
+- Life 页的收藏时间线：照片按日期倒序、可点开看大图；新照片放进 `art/collection/` 后跑 `npm run collection`
 - Digital Garden 到 Blogsite 的真实链接
 - `Ctrl/Cmd + K` 快捷导航与搜索
 - 手机布局和 `prefers-reduced-motion` 支持

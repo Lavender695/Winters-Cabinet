@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import CursorStardust from './CursorStardust'
 import { dossier, envelope, hellebore, notebook } from './assets/images'
+import { collection, type CollectionItem } from './content/collection'
 
 type Page = 'home' | 'projects' | 'garden' | 'laboratory' | 'about' | 'life' | 'ask' | 'contact'
 type Project = { id: string; number: string; title: string; subtitle: string; status: string; summary: string; background: string; architecture: string[]; challenges: string[]; reflection: string; links: { label: string; href: string }[] }
@@ -46,6 +47,17 @@ const projects: Project[] = [
   },
 ]
 
+const formatDate = (iso: string) => iso.split('-').join(' — ')
+
+// The module is already sorted newest-first, so grouping keeps that order.
+const collectionByYear = collection.reduce<{ year: string; items: CollectionItem[] }[]>((groups, item) => {
+  const year = item.date.slice(0, 4)
+  const bucket = groups.find(group => group.year === year)
+  if (bucket) bucket.items.push(item)
+  else groups.push({ year, items: [item] })
+  return groups
+}, [])
+
 const PAGE_META: Record<Page, { title: string; description: string }> = {
   home: { title: "Winter's Cabinet — Winter Li", description: 'Winter Li 的私人数字书房：作品、技术实验与数字花园。' },
   projects: { title: '项目卷宗 — Winter\'s Cabinet', description: '把问题、尝试与取舍逐页留在这里：Online Note Platform、Blogsite 与 Bilibili 编辑器工作的公开概述。' },
@@ -65,6 +77,8 @@ function App() {
   const [paletteOpen, setPaletteOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [letterOpen, setLetterOpen] = useState(false)
+  const [lightbox, setLightbox] = useState<CollectionItem | null>(null)
+  const lightboxRef = useRef<HTMLDialogElement>(null)
   const [wish, setWish] = useState('')
   const [reply, setReply] = useState('')
   const [sampleBlock, setSampleBlock] = useState<'heading' | 'paragraph' | 'quote'>('paragraph')
@@ -101,6 +115,12 @@ function App() {
     document.title = page === 'projects' ? `${project.title} · 项目卷宗 — Winter's Cabinet` : meta.title
     document.querySelector('meta[name="description"]')?.setAttribute('content', meta.description)
   }, [page, project])
+  useEffect(() => {
+    const dialog = lightboxRef.current
+    if (!dialog) return
+    if (lightbox && !dialog.open) dialog.showModal()
+    if (!lightbox && dialog.open) dialog.close()
+  }, [lightbox])
 
   function navigate(next: Page) { location.hash = `/${next}`; setPage(next); setLetterOpen(false) }
   function selectResult(id: string) { if (pages.some(p => p.id === id)) navigate(id as Page); else { setProjectId(id); navigate('projects') }; setPaletteOpen(false); setQuery('') }
@@ -142,7 +162,8 @@ function App() {
     <p>技术之外，我喜欢绘画、番剧、游戏、阅读、音乐、旅行等。关于未来嘛，我有很多梦想呀……或许某天会实现的。欢迎与我交流。</p>
     <a href="https://github.com/Lavender695" target="_blank" rel="noreferrer">拜访我的 GitHub </a>
     
-    </div> : null}{page === 'life' ? <div className="simple-paper"><h2>私人收藏</h2><p>摄影、书籍、旅途与灵感的收纳室，正在整理。这里暂不填入虚构的私人经历。</p><img className="life-flower" src={hellebore.src} srcSet={hellebore.srcSet} sizes="180px" width={hellebore.width} height={hellebore.height} loading="lazy" alt="冬季植物标本"/><small>Collection notes coming soon.</small></div> : null}{page === 'ask' ? <div className="simple-paper ask-paper"><h2>写一封信</h2><p>Ask Winter 目前是前端演示模式，尚未接入模型或个人知识库。你可以体验写信的界面。</p><label htmlFor="ask-input">YOUR LETTER</label><textarea id="ask-input" value={wish} onChange={e => setWish(e.target.value)} placeholder="Dear Winter, ..."/><button onClick={() => setReply(wish.trim() ? '信已写好。AI 通信服务尚未启用；请通过 GitHub 与 Winter 联系。' : '请先写下想说的话。')}>封存这封信 →</button>{reply && <div className="demo-reply" role="status">{reply}</div>}<small>演示模式 · 不会发送或保存你的文字</small></div> : null}{page === 'contact' ? <div className="simple-paper"><h2>Leave a note</h2><p>关于项目、创意合作或一场有趣的技术讨论，欢迎从公开渠道联系。</p><a href="https://github.com/Lavender695" target="_blank" rel="noreferrer">GitHub · Lavender695 ↗</a></div> : null}</main> : null}
+    </div> : null}{page === 'life' ? <div className="life-page"><div className="simple-paper life-intro"><h2>私人收藏</h2><p>一些我拍下的细节，和一些画下的东西，按时间排在这里。点开可以看大图。</p></div>{collection.length === 0 ? <p className="timeline-empty">藏品还在整理中。</p> : collectionByYear.map(group => <section className="timeline-group" key={group.year}><h3 className="timeline-year">{group.year}</h3><ol className="timeline">{group.items.map((item, index) => <li className={`timeline-item is-${item.kind}`} key={item.id} style={{ animationDelay: `${Math.min(index, 6) * 70}ms` }}><span className="timeline-date">{formatDate(item.date)}</span><button type="button" className="timeline-photo" onClick={() => setLightbox(item)} aria-label={`放大：${item.caption}`}><img src={item.src} srcSet={item.srcSet} sizes="(max-width: 700px) 88vw, 520px" width={item.width} height={item.height} loading="lazy" decoding="async" alt={item.alt}/></button><p className="timeline-caption">{item.caption}</p></li>)}</ol></section>)}</div> : null}{page === 'ask' ? <div className="simple-paper ask-paper"><h2>写一封信</h2><p>Ask Winter 目前是前端演示模式，尚未接入模型或个人知识库。你可以体验写信的界面。</p><label htmlFor="ask-input">YOUR LETTER</label><textarea id="ask-input" value={wish} onChange={e => setWish(e.target.value)} placeholder="Dear Winter, ..."/><button onClick={() => setReply(wish.trim() ? '信已写好。AI 通信服务尚未启用；请通过 GitHub 与 Winter 联系。' : '请先写下想说的话。')}>封存这封信 →</button>{reply && <div className="demo-reply" role="status">{reply}</div>}<small>演示模式 · 不会发送或保存你的文字</small></div> : null}{page === 'contact' ? <div className="simple-paper"><h2>Leave a note</h2><p>关于项目、创意合作或一场有趣的技术讨论，欢迎从公开渠道联系。</p><a href="https://github.com/Lavender695" target="_blank" rel="noreferrer">GitHub · Lavender695 ↗</a></div> : null}</main> : null}
+    <dialog className="lightbox" ref={lightboxRef} aria-label="收藏照片" onClose={() => setLightbox(null)} onClick={event => { if (event.target === event.currentTarget) setLightbox(null) }}>{lightbox && <figure><img src={lightbox.src} srcSet={lightbox.srcSet} sizes="(max-width: 700px) 92vw, 1100px" width={lightbox.width} height={lightbox.height} alt={lightbox.alt}/><figcaption><span>{lightbox.caption}</span><button type="button" onClick={() => setLightbox(null)}>CLOSE ✕</button></figcaption></figure>}</dialog>
     <footer className="site-footer"><span>WINTER'S CABINET © 2026</span><span>CODE & CURIOSITY, PRESSED INTO PAPER</span><button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>BACK TO TOP ↑</button></footer>
     {letterOpen && <div className="overlay" onMouseDown={e => { if (e.target === e.currentTarget) setLetterOpen(false) }}><div className="opened-letter" role="dialog" aria-modal="true" aria-label="Winter 的信"><button className="close" onClick={() => setLetterOpen(false)} aria-label="关闭">×</button><span className="letter-rule">A LETTER FROM WINTER</span><h2>To the curious wanderer,</h2><p>你好，我是 Winter。这里既是一间私人书房，也是一份仍在写作中的作品集。</p><p>我喜欢研究复杂的编辑器如何变得自然，也喜欢让代码拥有一点手工制作的温度。欢迎从项目卷宗开始，或者沿着花园的小路随意走走。</p><p className="letter-signature">Winter</p><button className="letter-link" onClick={() => navigate('projects')}>OPEN THE DOSSIERS ↗</button></div></div>}
     {paletteOpen && <div className="palette-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) setPaletteOpen(false) }}><div className="palette" role="dialog" aria-modal="true" aria-label="快捷导航"><div className="palette-search"><span>⌕</span><input ref={searchRef} value={query} onChange={e => setQuery(e.target.value)} placeholder="Search the cabinet..."/><kbd>ESC</kbd></div><div className="palette-list">{filtered.map(item => <button key={item.id} onClick={() => selectResult(item.id)}><small>{item.mark}</small><span>{item.label}<em>{item.cn}</em></span><b>↗</b></button>)}{filtered.length === 0 && <p>没有找到对应的藏品。</p>}</div><div className="palette-foot">PRESS CTRL / ⌘ + K TO RETURN ANYTIME</div></div></div>}

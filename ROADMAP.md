@@ -24,6 +24,7 @@
 ## Phase 4 — content expansion
 
 - [ ] 扩展 Garden、Laboratory、About、Life、Ask Winter、Contact、网站历史。
+- [x] Life 页改为按日期排序的收藏时间线（数据来自 `art/collection/`），内容待作者本人填入。
 - [ ] Garden 接入 Blogsite 的公开内容或明确外链；全文搜索、知识图谱、双向链接、历史版本逐项实施与验证。
 - [ ] Laboratory 的实验逐项实现；仅为实际可运行项目提供 Play / Learn / Source。
 - [ ] Ask Winter 在安全服务端与真实数据准备好后接入模型、RAG 和工具调用。
