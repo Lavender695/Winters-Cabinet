@@ -1,0 +1,156 @@
+/* One quiet masthead, with the real cabinet chapters kept in view. */
+.site-header {
+  height: 68px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(22px, 3vw, 54px);
+  padding-inline: clamp(24px, 4vw, 68px);
+  background: rgba(235, 239, 235, .68);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(150, 131, 96, .55);
+}
+
+.wordmark { gap: 9px; white-space: nowrap; }
+.wordmark-w { font-family: "Birthstone", cursive; font-size: 60px; line-height: .75; font-weight: 400; }
+.wordmark-text { font-size: 9px; line-height: 1.28; letter-spacing: .12em; }
+.wordmark-text em { font-size: 11px; letter-spacing: .13em; }
+.header-actions { justify-self: end; }
+.header-action { font-size: 10px; letter-spacing: .16em; border-bottom-color: var(--old-gold); }
+.header-action kbd { background: rgba(250, 247, 236, .75); }
+
+.chapter-nav,
+.page-projects .chapter-nav,
+.page-garden .chapter-nav,
+.page-laboratory .chapter-nav,
+.page-about .chapter-nav,
+.page-life .chapter-nav,
+.page-ask .chapter-nav,
+.page-contact .chapter-nav {
+  position: static;
+  width: 100%;
+  height: 100%;
+  z-index: auto;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: stretch;
+  gap: clamp(4px, .7vw, 14px);
+  background: none;
+  border: 0;
+  backdrop-filter: none;
+}
+
+.chapter-nav button {
+  padding: 0 4px;
+  border-bottom-width: 2px;
+  font-size: clamp(10px, .82vw, 12px);
+  letter-spacing: .035em;
+}
+.chapter-nav button span { display: none; }
+.chapter-nav button.active { border-bottom-color: var(--old-gold); }
+.chapter-nav button:focus-visible,
+.header-action:focus-visible,
+.wordmark:focus-visible { outline: 2px solid #567887; outline-offset: 4px; }
+.site:not(.page-home) .site-header { position: sticky; top: 0; z-index: 12; }
+
+/* A collection is a sequence of moments, not a fixed set of picture slots. */
+.life-shell { max-width: 1440px; padding-top: 30px; }
+.life-shell .script-label { color: #f7f0de; font-size: clamp(36px, 4vw, 52px); }
+.life-shell h1 { font-size: clamp(72px, 8vw, 118px); line-height: .82; margin: 8px 0 15px; }
+.life-gallery { position: relative; text-align: center; }
+.life-intro { margin: 0 auto 50px; }
+.life-intro > span { font: 10px "DM Mono", monospace; letter-spacing: .28em; color: #456474; }
+.life-intro p { margin: 18px auto 0; font-size: 15px; line-height: 1.8; letter-spacing: .12em; color: #3c5964; }
+
+.life-timeline { position: relative; max-width: 1190px; margin: 0 auto; padding: 6px 0 30px; }
+.life-timeline::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: linear-gradient(to bottom, transparent, rgba(178, 151, 105, .6) 4%, rgba(73, 105, 113, .47) 50%, rgba(178, 151, 105, .6) 96%, transparent); }
+.life-entry { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 260px minmax(0, 1fr); align-items: center; column-gap: 25px; min-height: 390px; margin-bottom: 60px; }
+.life-entry:last-child { margin-bottom: 0; }
+.life-entry-story { grid-column: 2; grid-row: 1; position: relative; z-index: 1; padding: 26px 12px; color: #304f5b; background: radial-gradient(ellipse 75% 60% at center, rgba(187, 204, 201, .98) 22%, rgba(187, 204, 201, .85) 63%, transparent 100%); }
+.life-entry-story::before { content: ''; position: absolute; top: 0; left: calc(50% - 6px); width: 12px; height: 12px; border: 2px solid #b6996c; border-radius: 50%; background: #f5efe3; box-shadow: 0 0 0 6px rgba(243, 238, 226, .7); transform: translateY(-50%); z-index: 2; }
+.life-entry-number { display: block; margin-bottom: 16px; font: 10px "DM Mono", monospace; letter-spacing: .22em; color: #9a7f70; }
+.life-entry-story time { display: block; font: 14px "DM Mono", monospace; letter-spacing: .12em; color: #426371; }
+.life-entry-story h2 { margin: 15px 0 8px; font: 500 clamp(24px, 2.1vw, 30px)/1.2 "Cormorant Garamond", Georgia, serif; color: #294756; }
+.life-entry-story p { max-width: 210px; margin: 0 auto; font-size: 12px; line-height: 1.85; letter-spacing: .04em; color: #516b72; }
+.life-entry-flourish { display: block; margin-top: 15px; font-size: 13px; color: #b69a69; }
+.life-entry-media { grid-row: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.life-entry-left .life-entry-media { grid-column: 1; justify-self: end; }
+.life-entry-right .life-entry-media { grid-column: 3; justify-self: start; }
+.life-photo { position: relative; display: block; max-width: 100%; padding: 0; border: 0; color: #45616c; cursor: zoom-in; }
+.life-photo-lead { width: max-content; padding: 12px 12px 44px; background: #f9f5eb; box-shadow: 0 3px 1px rgba(255,255,255,.65) inset, 1px 4px 2px rgba(103, 88, 71, .16), 10px 19px 25px rgba(40, 59, 64, .25); transform: rotate(-1.5deg); transition: transform .35s ease, box-shadow .35s ease; }
+.life-entry-right .life-photo-lead { transform: rotate(1.5deg); }
+.life-photo-lead::before { content: ''; position: absolute; inset: 6px; border: 1px solid rgba(181, 155, 112, .48); pointer-events: none; }
+.life-entry:nth-child(3n + 2) .life-photo-lead::before { border-color: rgba(164, 118, 134, .55); }
+.life-entry:nth-child(3n + 3) .life-photo-lead::before { border-color: rgba(105, 139, 119, .58); }
+.life-photo-lead img { display: block; width: auto; height: auto; max-width: min(100%, 420px); max-height: 460px; object-fit: contain; }
+.life-photo-label { position: absolute; left: 12px; right: 12px; bottom: 13px; display: flex; justify-content: space-between; padding: 0 8px; font: 9px "DM Mono", monospace; letter-spacing: .17em; color: #657e81; }
+.life-photo-label b { font-size: 14px; font-weight: 400; }
+.life-photo-corners::before,
+.life-photo-corners::after { content: ''; position: absolute; z-index: 1; top: 15px; width: 32px; height: 32px; border-top: 3px solid rgba(242, 233, 212, .85); pointer-events: none; }
+.life-photo-corners::before { left: 15px; border-left: 3px solid rgba(242, 233, 212, .85); }
+.life-photo-corners::after { right: 15px; border-right: 3px solid rgba(242, 233, 212, .85); }
+.life-photo:hover,
+.life-photo:focus-visible { box-shadow: 2px 8px 3px rgba(103, 88, 71, .14), 14px 24px 30px rgba(40, 59, 64, .31); outline: none; }
+.life-photo-lead:hover,
+.life-photo-lead:focus-visible,
+.life-entry-right .life-photo-lead:hover,
+.life-entry-right .life-photo-lead:focus-visible { transform: rotate(0) translateY(-5px); }
+.life-photo:focus-visible::after { content: ''; position: absolute; inset: 3px; outline: 2px solid #416a7b; pointer-events: none; }
+.life-companions { display: flex; flex-wrap: wrap; justify-content: center; gap: 13px; width: 100%; }
+.life-photo-companion { padding: 7px 7px 20px; background: #f9f5eb; box-shadow: 3px 7px 13px rgba(40, 59, 64, .21); transform: rotate(var(--photo-tilt)); transition: transform .3s, box-shadow .3s; }
+.life-photo-companion img { display: block; width: auto; height: auto; max-width: 126px; max-height: 145px; object-fit: contain; }
+.life-photo-companion:hover,
+.life-photo-companion:focus-visible { transform: rotate(0) translateY(-4px); }
+.life-endmark { margin: 4px auto 15px; font: 24px "Cormorant Garamond", Georgia, serif; letter-spacing: .3em; color: #a58a72; }
+.life-empty { font-size: 14px; color: #526d76; }
+
+@media (max-width: 1100px) {
+  .site-header { gap: 18px; padding-inline: 3%; }
+  .chapter-nav button { font-size: 10px; }
+  .header-action kbd { display: none; }
+}
+
+@media (max-width: 980px) {
+  .site-header { height: auto; min-height: 0; grid-template-columns: 1fr auto; gap: 0 14px; padding: 7px 4% 0; }
+  .wordmark-w { font-size: 49px; }
+  .header-actions { grid-column: 2; grid-row: 1; }
+  .chapter-nav,
+  .page-projects .chapter-nav,
+  .page-garden .chapter-nav,
+  .page-laboratory .chapter-nav,
+  .page-about .chapter-nav,
+  .page-life .chapter-nav,
+  .page-ask .chapter-nav,
+  .page-contact .chapter-nav { grid-column: 1 / -1; grid-row: 2; height: 40px; overflow-x: auto; justify-content: flex-start; gap: 24px; }
+  .chapter-nav button { flex: none; font-size: 11px; }
+  .life-entry { grid-template-columns: minmax(0, 1fr) 190px minmax(0, 1fr); gap: 14px; }
+  .life-photo-lead img { max-height: 390px; }
+}
+
+@media (max-width: 700px) {
+  .page-life.site { background-size: 100% 100%, auto 700px; }
+  .life-shell { padding-top: 12px; }
+  .life-shell h1 { margin-bottom: 16px; }
+  .life-intro { margin-bottom: 34px; }
+  .life-intro p { max-width: 270px; font-size: 13px; }
+  .life-timeline { padding-left: 25px; }
+  .life-timeline::before { left: 5px; }
+  .life-entry { display: flex; flex-direction: column; align-items: stretch; min-height: 0; margin-bottom: 60px; }
+  .life-entry-story { padding: 0 0 18px; text-align: left; background: none; }
+  .life-entry-story::before { top: 11px; left: -26px; width: 9px; height: 9px; transform: none; }
+  .life-entry-number { margin-bottom: 7px; }
+  .life-entry-story h2 { margin: 8px 0 5px; font-size: 30px; }
+  .life-entry-story p { max-width: none; margin: 0; font-size: 13px; }
+  .life-entry-flourish { display: none; }
+  .life-entry-media,
+  .life-entry-left .life-entry-media,
+  .life-entry-right .life-entry-media { align-items: flex-start; align-self: stretch; }
+  .life-photo-lead { max-width: calc(100% - 9px); }
+  .life-photo-lead img { max-width: 100%; max-height: 510px; }
+  .life-companions { justify-content: flex-start; }
+  .life-photo-companion img { max-width: min(25vw, 110px); max-height: 130px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .life-photo { transition: none; }
+}
