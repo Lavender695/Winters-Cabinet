@@ -13,7 +13,7 @@
 - 字体以 latin 子集自托管于 `src/assets/fonts`，`@font-face` 由 `scripts/fetch-fonts.mjs` 生成到 `src/fonts.css`；运行时不再请求 `fonts.googleapis.com`。中文使用系统衬线栈，项目不附带 CJK Web 字体。
 - 每页标题与描述由 `src/App.tsx` 中的 `PAGE_META` 在切换时写入 `document.title` 与 meta description；Open Graph 的绝对 URL 由构建期 `VITE_SITE_URL` 注入，未设置时保持相对路径。项目没有 SSR 或预渲染，社交与搜索引擎只读取初始 HTML。
 - 为 Project、Garden 预留结构化内容模型；外部 Blogsite 暂以真实链接联动。未来同步须确定发布格式、更新机制与权属后实施。
-- Life 页的收藏是数据驱动的：原图放在 `art/collection/`（不进产物），`scripts/build-collection.py` 生成 600w/1200w WebP、剥掉全部 EXIF（含 GPS）并重写 `src/content/collection.ts`。加照片只改数据源，不改组件。大图用原生 `<dialog>`，焦点捕获、Esc 关闭与焦点还原交给浏览器。
+- Life 页的收藏是数据驱动的：`art/collection/` 放原图（不进 git、不进产物），`notes.txt` 按天写位置与正文，`scripts/build-collection.py` 把同一天的照片聚合成一条 feed，输出 400w/800w/1200w WebP 并剥掉全部 EXIF（含 GPS），重写 `src/content/collection.ts`。加照片只改数据源，不改组件。大图用原生 `<dialog>`，焦点捕获、Esc 关闭与焦点还原交给浏览器。
 - Ask Winter 目前只有不发送、不保存输入的前端演示；未来后端接口尚未开发。不对外宣称真实 RAG 或 Function Calling。
 - 所有用户输入及未来模型请求经过服务端校验与限流；密钥不得进入客户端。
 

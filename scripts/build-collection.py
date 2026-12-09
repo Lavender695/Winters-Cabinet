@@ -1,11 +1,13 @@
-"""Build the Life page collection from the originals in art/collection/.
+"""Build the Life page feed from the originals in art/collection/.
 
-Resizes to two widths, strips every EXIF field (including GPS), and emits a
-typed module so the page is data-driven. Originals never reach the browser.
+Photos are grouped by day (one entry per day, like a Moments feed), resized to
+three widths, stripped of every EXIF field (GPS included), and written into a
+typed module. Originals never reach the browser.
 
     python scripts/build-collection.py
 
-Naming: YYYY-MM-DD_caption.ext, with an optional "draw-" prefix for drawings.
+- photo files:  YYYY-M-D_caption.ext   (leading "draw-" marks a drawing)
+- entry text :  art/collection/notes.txt, one line per day: date | location | text
 """
 import hashlib
 import os
@@ -17,21 +19,32 @@ from PIL import Image, ImageOps
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'art', 'collection')
+NOTES = os.path.join(SRC, 'notes.txt')
 OUT = os.path.join(ROOT, 'src', 'assets', 'collection')
 MODULE = os.path.join(ROOT, 'src', 'content', 'collection.ts')
 
+# Feed thumbnails are a fixed HEIGHT, so widths vary with aspect ratio.
 LIGHTBOX = 1200
-TIMELINE = 600
-QUALITY = 82
+FEED_LARGE = 800
+FEED_SMALL = 400
+# 78 keeps the 1200w lightbox near 300-400 kB; the feed only ever loads 400/800.
+QUALITY = 78
 EXTS = ('.jpg', '.jpeg', '.png', '.webp')
-NAME = re.compile(r'^(?:(draw)-)?(\d{4}-\d{2}-\d{2})_(.+)$')
+
+PHOTO_NAME = re.compile(r'^(?:(draw|photo)-)?(\d{4})-(\d{1,2})-(\d{1,2})(?:[_\s-]+(.*))?$')
+NOTE_DATE = re.compile(r'^(\d{4})-(\d{1,2})-(\d{1,2})$')
 
 TAG_DATETIME_ORIGINAL = 36867
 TAG_DATETIME = 306
 
 
+def normalize_date(groups):
+    year, month, day = groups
+    return '%04d-%02d-%02d' % (int(year), int(month), int(day))
+
+
 def exif_date(img):
-    """Read the capture date; the value is thrown away with the rest of EXIF."""
+    """Read the capture date; the value itself is discarded with the rest of EXIF."""
     try:
         exif = img.getexif()
     except Exception:
@@ -41,25 +54,45 @@ def exif_date(img):
         if isinstance(value, str):
             match = re.match(r'(\d{4})[:\-](\d{2})[:\-](\d{2})', value)
             if match:
-                return '%s-%s-%s' % match.groups()
+                return normalize_date(match.groups())
     return None
 
 
-def parse_name(path):
+def parse_photo_name(path):
     stem = os.path.splitext(os.path.basename(path))[0]
-    match = NAME.match(stem)
-    if match:
-        kind = 'drawing' if match.group(1) else 'photo'
-        return kind, match.group(2), match.group(3).strip()
-    return None, None, stem.strip()
+    match = PHOTO_NAME.match(stem)
+    if not match:
+        return None, None, stem.strip()
+    kind = 'drawing' if match.group(1) == 'draw' else 'photo'
+    return kind, normalize_date(match.group(2, 3, 4)), (match.group(5) or '').strip()
+
+
+def read_notes():
+    """date -> (location, text). Missing file simply means no notes yet."""
+    notes = {}
+    if not os.path.exists(NOTES):
+        return notes
+    with open(NOTES, encoding='utf-8') as handle:
+        for raw in handle:
+            line = raw.strip()
+            if not line or line.startswith('#'):
+                continue
+            parts = [part.strip() for part in line.split('|')]
+            match = NOTE_DATE.match(parts[0])
+            if not match:
+                print('  skip note line (bad date): %s' % line[:60])
+                continue
+            location = parts[1] if len(parts) > 1 else ''
+            text = parts[2] if len(parts) > 2 else ''
+            notes[normalize_date(match.groups())] = (location, text)
+    return notes
 
 
 def short_hash(text):
     return hashlib.sha1(text.encode('utf-8')).hexdigest()[:8]
 
 
-def build_one(path, kind, date, caption):
-    kind = kind or 'photo'
+def build_photo(path, kind, date, caption):
     with Image.open(path) as img:
         img = ImageOps.exif_transpose(img)
         if img.mode not in ('RGB', 'RGBA'):
@@ -68,7 +101,7 @@ def build_one(path, kind, date, caption):
         base = '%s-%s' % (date, short_hash(os.path.basename(path)))
         written = []
         rendered = None
-        for width in (LIGHTBOX, TIMELINE):
+        for width in (LIGHTBOX, FEED_LARGE, FEED_SMALL):
             resized = img.copy()
             if resized.width > width:
                 height = int(round(resized.height * width / resized.width))
@@ -79,24 +112,39 @@ def build_one(path, kind, date, caption):
             written.append(name)
             if width == LIGHTBOX:
                 rendered = resized.size
-        return {'id': base, 'kind': kind, 'date': date, 'caption': caption, 'files': written, 'width': rendered[0], 'height': rendered[1]}
+        return {
+            'key': base,
+            'kind': kind,
+            'date': date,
+            'caption': caption,
+            'files': written,
+            'width': rendered[0],
+            'height': rendered[1],
+        }
 
 
-def emit_module(items):
+def quote(value):
+    return "'%s'" % value.replace('\\', '\\\\').replace("'", "\\'")
+
+
+def emit_module(entries):
     lines = ['// Generated by scripts/build-collection.py — edit art/collection/ instead.']
 
-    for index, item in enumerate(items):
-        lines.append("import large%d from '../assets/collection/%s'" % (index, item['files'][0]))
-        lines.append("import small%d from '../assets/collection/%s'" % (index, item['files'][1]))
+    index = 0
+    for entry in entries:
+        for photo in entry['photos']:
+            lines.append("import large%d from '../assets/collection/%s'" % (index, photo['files'][0]))
+            lines.append("import mid%d from '../assets/collection/%s'" % (index, photo['files'][1]))
+            lines.append("import small%d from '../assets/collection/%s'" % (index, photo['files'][2]))
+            index += 1
 
     lines.extend([
         '',
         "export type CollectionKind = 'photo' | 'drawing'",
         '',
-        'export type CollectionItem = {',
-        '  id: string',
+        'export type CollectionPhoto = {',
+        '  key: string',
         '  kind: CollectionKind',
-        '  date: string',
         '  caption: string',
         '  alt: string',
         '  src: string',
@@ -105,20 +153,38 @@ def emit_module(items):
         '  height: number',
         '}',
         '',
-        'export const collection: CollectionItem[] = [',
+        'export type CollectionEntry = {',
+        '  id: string',
+        '  date: string',
+        '  location: string',
+        '  text: string',
+        '  photos: CollectionPhoto[]',
+        '}',
+        '',
+        'export const collection: CollectionEntry[] = [',
     ])
-    for index, item in enumerate(items):
-        caption = item['caption'].replace("'", "\\'")
+
+    index = 0
+    for entry in entries:
         lines.append('  {')
-        lines.append("    id: '%s'," % item['id'])
-        lines.append("    kind: '%s'," % item['kind'])
-        lines.append("    date: '%s'," % item['date'])
-        lines.append("    caption: '%s'," % caption)
-        lines.append("    alt: '%s'," % caption)
-        lines.append('    src: small%d,' % index)
-        lines.append('    srcSet: `${small%d} 600w, ${large%d} 1200w`,' % (index, index))
-        lines.append('    width: %d,' % item['width'])
-        lines.append('    height: %d,' % item['height'])
+        lines.append("    id: %s," % quote(entry['date']))
+        lines.append("    date: %s," % quote(entry['date']))
+        lines.append("    location: %s," % quote(entry['location']))
+        lines.append("    text: %s," % quote(entry['text']))
+        lines.append('    photos: [')
+        for photo in entry['photos']:
+            lines.append('      {')
+            lines.append("        key: %s," % quote(photo['key']))
+            lines.append("        kind: '%s'," % photo['kind'])
+            lines.append("        caption: %s," % quote(photo['caption']))
+            lines.append("        alt: %s," % quote(photo['caption'] or 'Winter 的收藏照片'))
+            lines.append('        src: small%d,' % index)
+            lines.append('        srcSet: `${small%d} 400w, ${mid%d} 800w, ${large%d} 1200w`,' % (index, index, index))
+            lines.append('        width: %d,' % photo['width'])
+            lines.append('        height: %d,' % photo['height'])
+            lines.append('      },')
+            index += 1
+        lines.append('    ],')
         lines.append('  },')
     lines.append(']')
     lines.append('')
@@ -131,44 +197,55 @@ def main():
         print('missing %s' % SRC)
         return 1
     os.makedirs(OUT, exist_ok=True)
+    notes = read_notes()
 
-    skipped = []
-    items = []
+    photos = []
     for name in sorted(os.listdir(SRC)):
         path = os.path.join(SRC, name)
-        if not os.path.isfile(path) or name.lower() == 'readme.md':
+        if not os.path.isfile(path) or name.lower() in ('readme.md', 'notes.txt'):
             continue
         ext = os.path.splitext(name)[1].lower()
         if ext == '.heic':
-            skipped.append('%s (HEIC — export as JPEG first)' % name)
+            print('  skipped: %s (HEIC — export as JPEG first)' % name)
             continue
         if ext not in EXTS:
             continue
-        kind, date, caption = parse_name(path)
-        with Image.open(path) as probe:
-            if date is None:
-                date = exif_date(probe)
+
+        kind, date, caption = parse_photo_name(path)
         if date is None:
-            date = datetime.fromtimestamp(os.path.getmtime(path)).strftime('%Y-%m-%d')
+            with Image.open(path) as probe:
+                date = exif_date(probe)
+            if date is None:
+                date = datetime.fromtimestamp(os.path.getmtime(path)).strftime('%Y-%m-%d')
         if not caption:
             caption = os.path.splitext(name)[0]
-        items.append(build_one(path, kind, date, caption))
+        photos.append(build_photo(path, kind or 'photo', date, caption))
 
-    items.sort(key=lambda item: (item['date'], item['id']), reverse=True)
+    by_date = {}
+    for photo in photos:
+        by_date.setdefault(photo['date'], []).append(photo)
 
-    # Drop generated files that no longer belong to any photo.
-    keep = set(file for item in items for file in item['files'])
+    entries = []
+    for date in sorted(by_date, reverse=True):
+        day = sorted(by_date[date], key=lambda item: (item['caption'], item['key']))
+        location, text = notes.get(date, ('', ''))
+        entries.append({'date': date, 'location': location, 'text': text, 'photos': day})
+
+    keep = set(file for photo in photos for file in photo['files'])
     for name in os.listdir(OUT):
         if name.endswith('.webp') and name not in keep:
             os.remove(os.path.join(OUT, name))
 
-    emit_module(items)
+    emit_module(entries)
 
-    print('collection: %d item(s) -> %s' % (len(items), os.path.relpath(MODULE, ROOT)))
-    for item in items:
-        print('  %-10s %s  %-40s %dx%d' % (item['kind'], item['date'], item['caption'][:40], item['width'], item['height']))
-    for line in skipped:
-        print('  skipped: %s' % line)
+    print('collection: %d photo(s) in %d day(s) -> %s' % (len(photos), len(entries), os.path.relpath(MODULE, ROOT)))
+    for entry in entries:
+        print('  %s  %-22s %d photo(s)  %s' % (
+            entry['date'], entry['location'] or '—', len(entry['photos']),
+            (entry['text'][:28] + '…') if len(entry['text']) > 28 else entry['text']))
+    orphan_days = sorted(set(notes) - set(by_date))
+    for date in orphan_days:
+        print('  note without photos: %s (%s)' % (date, notes[date][0] or '—'))
     return 0
 
 
