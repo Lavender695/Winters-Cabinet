@@ -231,3 +231,44 @@ html::-webkit-scrollbar,
     display: none;
   }
 }
+
+/* ── Idle breathing float for the centre letter ────────────────────────────
+ * The letter is the stillest large object on the home screen, so it drifts a
+ * few pixels on a long, symmetric ease instead of sitting dead still.
+ * Only `transform` is animated (never top/left): that keeps it on the
+ * compositor and out of layout.
+ *
+ * The static rotate(-2deg) is repeated inside every keyframe on purpose — a
+ * transform animation replaces the element's transform outright, so without it
+ * the paper would straighten up the instant the animation starts.
+ */
+.center-letter {
+  animation: letter-breathe 8s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes letter-breathe {
+  from {
+    transform: rotate(-2deg) translateY(0);
+  }
+
+  to {
+    transform: rotate(-2.35deg) translateY(-6px);
+  }
+}
+
+/* Pause rather than stop: freezing keeps the paper where the cursor found it,
+ * so the READ THE LETTER button does not slide out from under the pointer. */
+.center-letter:hover {
+  animation-play-state: paused;
+}
+
+/* The global reduced-motion rule only shortens `animation-duration` to .01ms,
+ * which for an `infinite` animation means rapid flicker instead of stillness.
+ * Switch this one off entirely. */
+@media (prefers-reduced-motion: reduce) {
+  .center-letter {
+    animation: none;
+    will-change: auto;
+  }
+}
