@@ -243,7 +243,7 @@ html::-webkit-scrollbar,
  * the paper would straighten up the instant the animation starts.
  */
 .center-letter {
-  animation: letter-breathe 8s ease-in-out infinite alternate;
+  animation: letter-breathe 2s ease-in-out infinite alternate;
   will-change: transform;
 }
 
