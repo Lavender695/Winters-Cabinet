@@ -28,7 +28,7 @@ VITE_SITE_URL=https://<user>.github.io/<repo> npm run build
 
 - 书房物件导航、拆信弹窗、Projects 三份卷宗
 - Digital Garden 到 Blogsite 的真实链接
-- `Ctrl/Cmd + K` 快捷导航与搜索、`DEV` 结构视角
+- `Ctrl/Cmd + K` 快捷导航与搜索
 - 手机布局和 `prefers-reduced-motion` 支持
 - 桌面首页一屏构图、隐藏滚动条；长页与手机有阅读进度提示
 - 鼠标移动时的轻量星屑效果（触屏与减弱动效时关闭）
