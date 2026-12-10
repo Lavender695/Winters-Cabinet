@@ -1,46 +1,61 @@
 # Winter's Cabinet
 
-Winter Li 的私人数字书房原型。首页以独立生成的古典文具素材构成可探索场景；Projects 以卷宗方式展示经过公开源码核对的项目。其他入口提供真实外链或明确标注的未完成状态。
+Winter Li 的个人网站与数字书房，使用 Vite、React 和 TypeScript 构建。首页是一张可探索的书桌；Projects、Digital Garden、About、Life 和 Contact 收纳作品、笔记与生活记录。
+
+![Winter's Cabinet 首页桌面预览](previews/home-desktop.png)
+
+## 当前内容
+
+- **Projects**：寻星、Blogsite 和 Bilibili 编辑器工作三份卷宗。寻星提供线上演示，源码仓库目前私有；Blogsite 提供博客与公开源码链接。
+- **Digital Garden**：通往现有 Blogsite 的入口。
+- **Life**：按日期聚合的照片与画作收藏墙；点击可查看大图。位置和文字由 `art/collection/notes.txt` 维护。
+- **About**：个人介绍与照片。
+- **Contact**：GitHub 和稀土掘金两个公开入口。
+- 页面与项目可通过 `Ctrl/Cmd + K` 快速查找；支持手机布局和减弱动效设置。
 
 ## 本地运行
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-浏览器打开 `http://localhost:5173/`。运行 `npm run build` 检查生产构建，`npm run check:dist` 会在本地起一个静态服务并逐个请求构建产物，确认资源路径与文件都在。
+打开 `http://localhost:5173/`。
 
-## 部署
-
-构建产物使用相对路径，可放在任意子路径下。上线前设置站点绝对地址，否则社交卡片只有相对 URL：
+## 构建与部署
 
 ```bash
-VITE_SITE_URL=https://<user>.github.io/<repo> npm run build
+npm run build
+npm run check:dist
 ```
 
-## 维护脚本
+构建结果位于 `dist/`。资源使用相对路径，可以部署在域名根目录或子路径。仓库目前没有自动部署流程；推送代码本身不会发布网站。
 
-- `npm run images` — 从 `src/assets` 的源图生成响应式 WebP 变体与 `public/og.jpg`（需要 Python + Pillow）。
-- `npm run fonts` — 重新抓取 latin 子集字体并重写 `src/fonts.css`。
-- `npm run collection` — 把 `art/collection/` 里的原图转成网页用图（600w / 1200w、剥掉 EXIF 与 GPS）并重写 `src/content/collection.ts`。命名规则见 `art/collection/README.md`。
+正式部署时，在构建前设置 `VITE_SITE_URL` 为站点的完整地址，以生成可供分享的 Open Graph 图片链接。例如使用 GitHub Pages 子路径时：
 
-## 当前可体验
+```bash
+# macOS / Linux
+VITE_SITE_URL=https://Lavender695.github.io/personal-website npm run build
+```
 
-- 书房物件导航、Projects 三份卷宗（寻星、Blogsite、Bilibili 编辑器工作）
-- Life 页的收藏墙：同一天的照片归为一条（一张主图 + 同日小图），沿中轴左右交替、按日期倒序；位置与正文写在 `notes.txt`，点开看大图
-- Digital Garden 到 Blogsite 的真实链接
-- `Ctrl/Cmd + K` 快捷导航与搜索
-- 手机布局和 `prefers-reduced-motion` 支持
-- 桌面首页一屏构图、隐藏滚动条；长页与手机有阅读进度提示
-- 鼠标移动时的轻量星屑效果（触屏与减弱动效时关闭）
-- 独立邮票与票签轮廓、原创新艺术冬季花藤装饰
-- About 页的个人照片与介绍，Contact 页的公开联系入口
+```powershell
+# PowerShell
+$env:VITE_SITE_URL = 'https://Lavender695.github.io/personal-website'
+npm run build
+```
 
-视觉决定、来源与后续工作见 [DESIGN.md](DESIGN.md)、[ASSETS.md](ASSETS.md)、[ROADMAP.md](ROADMAP.md)。工程侧的问题诊断、量化收益、取舍与验证方式见 [ENGINEERING-LOG.md](ENGINEERING-LOG.md)。
+`npm run check:dist` 会通过本地静态服务检查构建产物的资源路径。
 
-## 截图
+## 内容与素材维护
 
-- [首页 · 桌面](previews/home-desktop.png) / [首页 · 手机](previews/home-mobile.png)
+- `npm run collection`：将 `art/collection/` 中的原图生成 400w、800w、1200w WebP，并重写 `src/content/collection.ts`。生成图会去除 EXIF（含 GPS）；原图不进 Git。命名规则见 [收藏图片说明](art/collection/README.md)。
+- `npm run images`：从 `src/assets/` 的源图生成响应式 WebP，并根据 `previews/home-desktop.png` 生成 `public/og.jpg`。需要 Python 和 Pillow。
+- `npm run fonts`：重新获取 Latin 字体子集并生成 `src/fonts.css`，需要网络连接。
+
+## 其他预览
+
+- [首页 · 手机](previews/home-mobile.png)
 - [项目卷宗 · 桌面](previews/projects-desktop.png) / [项目卷宗 · 手机](previews/projects-mobile.png)
 - [关于页 · 桌面](previews/about-with-photo.png)
+
+视觉、素材与后续计划分别见 [DESIGN.md](DESIGN.md)、[ASSETS.md](ASSETS.md)、[ROADMAP.md](ROADMAP.md)；实现边界与工程记录见 [ARCHITECTURE.md](ARCHITECTURE.md)、[ENGINEERING-LOG.md](ENGINEERING-LOG.md)。
