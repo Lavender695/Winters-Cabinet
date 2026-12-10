@@ -35,21 +35,22 @@
   padding: 14px 22px 15px;
   border: 0;
   box-shadow: none;
-  background: url('./assets/stamp-paper.svg') center / 100% 100% no-repeat;
-  filter: drop-shadow(3px 6px 5px rgba(48, 69, 75, .32));
+  background: url('./assets/home-stamp-paper.svg') center / 100% 100% no-repeat;
+  filter: drop-shadow(2px 5px 4px rgba(48, 58, 60, .25));
 }
 
 .object-label b {
-  color: var(--rose-ink);
+  color: #7e898b;
   font-size: 10px;
 }
 
 .object-label strong {
   font-size: 27px;
+  color: #344f5a;
 }
 
 .object-label small {
-  color: #647d77;
+  color: #6c7c7b;
   font-size: 10px;
 }
 
@@ -60,21 +61,21 @@
   border: 0;
   background: url('./assets/ticket-paper.svg') center / 100% 100% no-repeat;
   box-shadow: none;
-  filter: drop-shadow(4px 7px 5px rgba(48, 69, 75, .3));
+  filter: drop-shadow(3px 6px 5px rgba(48, 58, 60, .25));
 }
 
 .scene-ticket span {
-  color: var(--rose-ink);
+  color: #778487;
   font-size: 9px;
 }
 
 .scene-ticket strong {
-  color: #38586a;
+  color: #344f5a;
   font-size: 24px;
 }
 
 .scene-ticket small {
-  color: #668070;
+  color: #6c7c7b;
   font-size: 9px;
 }
 
