@@ -23,11 +23,10 @@
 
 ## Phase 4 — content expansion
 
-- [ ] 扩展 Garden、Laboratory、About、Life、Ask Winter、Contact、网站历史。
+- [ ] 继续完善 Garden、About、Life、Contact，并评估网站历史是否需要独立页面。
 - [x] Life 页改为按天聚合的收藏墙：主图 + 同日小图，沿中轴左右交替，位置与正文来自 `notes.txt`，内容待作者本人填入。
 - [ ] Garden 接入 Blogsite 的公开内容或明确外链；全文搜索、知识图谱、双向链接、历史版本逐项实施与验证。
-- [ ] Laboratory 的实验逐项实现；仅为实际可运行项目提供 Play / Learn / Source。
-- [ ] Ask Winter 在安全服务端与真实数据准备好后接入模型、RAG 和工具调用。
+- [ ] Laboratory 暂缓；先明确它与 Projects 的区别，再决定是否需要独立页面。
 
 ## Phase 5 — engineering review
 
@@ -39,7 +38,7 @@
 
 ## Known gaps
 
-目前没有真实肖像、私人摄影/收藏资料或模型 API 配置。Bilibili 企业案例只能用用户提供的公开描述；不得补造数字、成果或内部信息。Online Note Platform 的本地 Yjs 持久化不能作为多人实时协作的完成证据。
+About 已使用用户提供并编辑的个人照片；Life 的收藏文字仍待作者本人填写。Bilibili 企业案例只能用用户提供的公开描述；不得补造数字、成果或内部信息。Online Note Platform 的本地 Yjs 持久化不能作为多人实时协作的完成证据。
 
 工程侧待处理（本轮未做，避免改动已验收画面）：
 

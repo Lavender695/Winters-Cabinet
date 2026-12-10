@@ -421,6 +421,63 @@
   border-radius: 45% 45% 2px 2px / 31px 31px 2px 2px;
 }
 
+/* A printed snapshot tucked into the About letter. */
+.about-paper {
+  max-width: 1040px;
+  padding: 62px 7% 58px;
+  display: grid;
+  grid-template-columns: minmax(235px, 300px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(32px, 5vw, 68px);
+}
+
+.about-portrait {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin: 7px 0 0;
+  padding: 10px 10px 18px;
+  background: #fcf9f0;
+  box-shadow: 1px 2px 1px #fff inset, 4px 9px 22px #514a4152;
+  transform: rotate(-2deg);
+}
+
+.about-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.about-portrait figcaption {
+  margin-top: 13px;
+  font: 8px "DM Mono", monospace;
+  letter-spacing: .14em;
+  text-align: center;
+  color: #846d61;
+}
+
+.about-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.about-copy p {
+  font-size: 14px;
+  line-height: 2.05;
+}
+
+@media (max-width: 850px) {
+  .about-paper {
+    display: block;
+    padding: 42px 9% 48px;
+  }
+
+  .about-portrait {
+    width: min(78%, 300px);
+    margin: 0 auto 36px;
+  }
+}
+
 @media (min-width: 701px) and (min-height: 720px) {
   .page-home .home-overline {
     font-size: 11px;
@@ -602,12 +659,12 @@
 }
 
 /* ── Ticket backlight ──────────────────────────────────────────────────────
- * The two tickets (IV · EXPERIMENTS / VI · SMALL TREASURES) carry no <img>:
- * their die-cut paper edge comes from ticket-paper.svg, which is transparent
+ * The collection ticket carries no <img>:
+ * its die-cut paper edge comes from ticket-paper.svg, which is transparent
  * outside the shape. The same alpha-based drop-shadow therefore works on the
  * button itself — still a three-entry list in both states so it interpolates,
  * with the existing contact shadow as the third entry. Smaller radii than the
- * objects because the tickets are much smaller.
+ * objects because the ticket is much smaller.
  */
 .scene-ticket {
   filter:
@@ -625,12 +682,7 @@
     drop-shadow(6px 10px 7px rgba(48, 69, 75, .34));
 }
 
-/* Sage for the laboratory ticket, warm brass for the collection ticket. */
-.ticket-lab {
-  --glow-core: rgba(255, 250, 238, .74);
-  --glow-bloom: rgba(150, 168, 140, .46);
-}
-
+/* Warm brass glow for the collection ticket. */
 .ticket-life {
   --glow-core: rgba(255, 246, 228, .74);
   --glow-bloom: rgba(198, 166, 120, .44);

@@ -16,10 +16,8 @@ html::-webkit-scrollbar,
 
 .page-projects .chapter-nav,
 .page-garden .chapter-nav,
-.page-laboratory .chapter-nav,
 .page-about .chapter-nav,
 .page-life .chapter-nav,
-.page-ask .chapter-nav,
 .page-contact .chapter-nav {
   position: sticky;
   top: 0;
@@ -197,11 +195,6 @@ html::-webkit-scrollbar,
   .page-home .scene-ticket strong {
     font-size: 17px;
     margin: 2px 0;
-  }
-
-  .page-home .ticket-lab {
-    right: 3%;
-    bottom: 21%;
   }
 
   .page-home .ticket-life {

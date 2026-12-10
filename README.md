@@ -35,7 +35,7 @@ VITE_SITE_URL=https://<user>.github.io/<repo> npm run build
 - 桌面首页一屏构图、隐藏滚动条；长页与手机有阅读进度提示
 - 鼠标移动时的轻量星屑效果（触屏与减弱动效时关闭）
 - 独立邮票与票签轮廓、原创新艺术冬季花藤装饰
-- Ask Winter 的本地界面演示；不会发送或保存输入
+- About 页的个人照片与介绍，Contact 页的公开联系入口
 
 视觉决定、来源与后续工作见 [DESIGN.md](DESIGN.md)、[ASSETS.md](ASSETS.md)、[ROADMAP.md](ROADMAP.md)。工程侧的问题诊断、量化收益、取舍与验证方式见 [ENGINEERING-LOG.md](ENGINEERING-LOG.md)。
 
@@ -43,4 +43,4 @@ VITE_SITE_URL=https://<user>.github.io/<repo> npm run build
 
 - [首页 · 桌面](previews/home-desktop.png) / [首页 · 手机](previews/home-mobile.png)
 - [项目卷宗 · 桌面](previews/projects-desktop.png) / [项目卷宗 · 手机](previews/projects-mobile.png)
-- [关于页 · 桌面](previews/about-desktop.png)
+- [关于页 · 桌面](previews/about-with-photo.png)
