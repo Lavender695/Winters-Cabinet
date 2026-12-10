@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react'
+import { useEffect, useRef, type CSSProperties } from 'react'
 import type { CollectionEntry, CollectionPhoto } from './content/collection'
 
 type Props = {
@@ -9,7 +9,70 @@ type Props = {
 const formatDate = (date: string) => date.replace(/-/g, '.')
 
 export default function LifeGallery({ entries, onPhotoOpen }: Props) {
-  return <div className="life-gallery">
+  const galleryRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const gallery = galleryRef.current
+    if (!gallery) return
+
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)')
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const photos = Array.from(gallery.querySelectorAll<HTMLElement>('.life-photo'))
+    let frame = 0
+    let pointerX = 0
+    let pointerY = 0
+
+    const reset = () => {
+      if (frame) cancelAnimationFrame(frame)
+      frame = 0
+      for (const photo of photos) {
+        photo.style.removeProperty('--float-x')
+        photo.style.removeProperty('--float-y')
+        photo.style.removeProperty('--tilt-x')
+        photo.style.removeProperty('--tilt-y')
+      }
+    }
+
+    const update = () => {
+      frame = 0
+      for (const photo of photos) {
+        const rect = photo.getBoundingClientRect()
+        if (rect.bottom < 0 || rect.top > window.innerHeight) continue
+
+        const dx = pointerX - (rect.left + rect.width / 2)
+        const dy = pointerY - (rect.top + rect.height / 2)
+        const reach = Math.max(rect.width, rect.height) * 1.15 + 120
+        const strength = Math.max(0, 1 - Math.hypot(dx, dy) / reach)
+        const x = Math.max(-1, Math.min(1, dx / (rect.width / 2))) * strength
+        const y = Math.max(-1, Math.min(1, dy / (rect.height / 2))) * strength
+        const distance = photo.classList.contains('life-photo-lead') ? 12 : 7
+
+        photo.style.setProperty('--float-x', `${(x * distance).toFixed(2)}px`)
+        photo.style.setProperty('--float-y', `${(y * distance * .75).toFixed(2)}px`)
+        photo.style.setProperty('--tilt-x', `${(-y * 2.4).toFixed(2)}deg`)
+        photo.style.setProperty('--tilt-y', `${(x * 2.4).toFixed(2)}deg`)
+      }
+    }
+
+    const move = (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse' || !finePointer.matches || reducedMotion.matches) return
+      pointerX = event.clientX
+      pointerY = event.clientY
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+
+    gallery.addEventListener('pointermove', move, { passive: true })
+    gallery.addEventListener('pointerleave', reset)
+    reducedMotion.addEventListener('change', reset)
+    return () => {
+      gallery.removeEventListener('pointermove', move)
+      gallery.removeEventListener('pointerleave', reset)
+      reducedMotion.removeEventListener('change', reset)
+      reset()
+    }
+  }, [entries])
+
+  return <div className="life-gallery" ref={galleryRef}>
     <div className="life-intro">
       <span>THE PRIVATE COLLECTION</span>
       <p>一些路过的风景，和想留在纸上的片刻。</p>

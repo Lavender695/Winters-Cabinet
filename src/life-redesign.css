@@ -22,10 +22,8 @@
 .chapter-nav,
 .page-projects .chapter-nav,
 .page-garden .chapter-nav,
-.page-laboratory .chapter-nav,
 .page-about .chapter-nav,
 .page-life .chapter-nav,
-.page-ask .chapter-nav,
 .page-contact .chapter-nav {
   position: static;
   width: 100%;
@@ -77,8 +75,8 @@
 .life-entry-left .life-entry-media { grid-column: 1; justify-self: end; }
 .life-entry-right .life-entry-media { grid-column: 3; justify-self: start; }
 .life-photo { position: relative; display: block; max-width: 100%; padding: 0; border: 0; color: #45616c; cursor: zoom-in; }
-.life-photo-lead { width: max-content; padding: 12px 12px 44px; background: #f9f5eb; box-shadow: 0 3px 1px rgba(255,255,255,.65) inset, 1px 4px 2px rgba(103, 88, 71, .16), 10px 19px 25px rgba(40, 59, 64, .25); transform: rotate(-1.5deg); transition: transform .35s ease, box-shadow .35s ease; }
-.life-entry-right .life-photo-lead { transform: rotate(1.5deg); }
+.life-photo-lead { --photo-angle: -1.5deg; width: max-content; padding: 12px 12px 44px; background: #f9f5eb; box-shadow: 0 3px 1px rgba(255,255,255,.65) inset, 1px 4px 2px rgba(103, 88, 71, .16), 10px 19px 25px rgba(40, 59, 64, .25); transform: translate3d(var(--float-x, 0px), calc(var(--float-y, 0px) + var(--photo-lift, 0px)), 0) rotate(var(--photo-angle)) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); transition: transform .3s cubic-bezier(.2, .8, .2, 1), box-shadow .35s ease; }
+.life-entry-right .life-photo-lead { --photo-angle: 1.5deg; }
 .life-photo-lead::before { content: ''; position: absolute; inset: 6px; border: 1px solid rgba(181, 155, 112, .48); pointer-events: none; }
 .life-entry:nth-child(3n + 2) .life-photo-lead::before { border-color: rgba(164, 118, 134, .55); }
 .life-entry:nth-child(3n + 3) .life-photo-lead::before { border-color: rgba(105, 139, 119, .58); }
@@ -92,15 +90,13 @@
 .life-photo:hover,
 .life-photo:focus-visible { box-shadow: 2px 8px 3px rgba(103, 88, 71, .14), 14px 24px 30px rgba(40, 59, 64, .31); outline: none; }
 .life-photo-lead:hover,
-.life-photo-lead:focus-visible,
-.life-entry-right .life-photo-lead:hover,
-.life-entry-right .life-photo-lead:focus-visible { transform: rotate(0) translateY(-5px); }
+.life-photo-lead:focus-visible { --photo-angle: 0deg; --photo-lift: -5px; }
 .life-photo:focus-visible::after { content: ''; position: absolute; inset: 3px; outline: 2px solid #416a7b; pointer-events: none; }
 .life-companions { display: flex; flex-wrap: wrap; justify-content: center; gap: 13px; width: 100%; }
-.life-photo-companion { padding: 7px 7px 20px; background: #f9f5eb; box-shadow: 3px 7px 13px rgba(40, 59, 64, .21); transform: rotate(var(--photo-tilt)); transition: transform .3s, box-shadow .3s; }
+.life-photo-companion { padding: 7px 7px 20px; background: #f9f5eb; box-shadow: 3px 7px 13px rgba(40, 59, 64, .21); transform: translate3d(var(--float-x, 0px), calc(var(--float-y, 0px) + var(--photo-lift, 0px)), 0) rotate(var(--photo-tilt)) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); transition: transform .3s cubic-bezier(.2, .8, .2, 1), box-shadow .3s; }
 .life-photo-companion img { display: block; width: auto; height: auto; max-width: 126px; max-height: 145px; object-fit: contain; }
 .life-photo-companion:hover,
-.life-photo-companion:focus-visible { transform: rotate(0) translateY(-4px); }
+.life-photo-companion:focus-visible { --photo-tilt: 0deg; --photo-lift: -4px; }
 .life-endmark { margin: 4px auto 15px; font: 24px "Cormorant Garamond", Georgia, serif; letter-spacing: .3em; color: #a58a72; }
 .life-empty { font-size: 14px; color: #526d76; }
 
@@ -117,10 +113,8 @@
   .chapter-nav,
   .page-projects .chapter-nav,
   .page-garden .chapter-nav,
-  .page-laboratory .chapter-nav,
   .page-about .chapter-nav,
   .page-life .chapter-nav,
-  .page-ask .chapter-nav,
   .page-contact .chapter-nav { grid-column: 1 / -1; grid-row: 2; height: 40px; overflow-x: auto; justify-content: flex-start; gap: 24px; }
   .chapter-nav button { flex: none; font-size: 11px; }
   .life-entry { grid-template-columns: minmax(0, 1fr) 190px minmax(0, 1fr); gap: 14px; }
@@ -151,6 +145,8 @@
   .life-photo-companion img { max-width: min(25vw, 110px); max-height: 130px; }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce), (hover: none) {
   .life-photo { transition: none; }
+  .life-photo-lead { transform: rotate(var(--photo-angle)); }
+  .life-photo-companion { transform: rotate(var(--photo-tilt)); }
 }
