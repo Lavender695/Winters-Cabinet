@@ -29,22 +29,11 @@ npm run build
 npm run check:dist
 ```
 
-构建结果位于 `dist/`。资源使用相对路径，可以部署在域名根目录或子路径。仓库目前没有自动部署流程；推送代码本身不会发布网站。
+构建结果位于 `dist/`。资源使用相对路径，可以部署在域名根目录或子路径。GitHub Pages 使用 [部署工作流](.github/workflows/deploy-pages.yml)：推送到 `main` 后，工作流会安装依赖、构建、检查资源路径并发布 `dist/`。也可以在仓库的 Actions 页面手动运行。
 
-正式部署时，在构建前设置 `VITE_SITE_URL` 为站点的完整地址，以生成可供分享的 Open Graph 图片链接。例如使用 GitHub Pages 子路径时：
+在仓库的 Settings → Pages 中，将 Build and deployment 的 Source 设为 **GitHub Actions**。不要选择 Jekyll 或 Static HTML 模板；它们不会执行本项目的 Vite 构建。部署完成后，网站地址为 <https://lavender695.github.io/Winters-Cabinet/>。
 
-```bash
-# macOS / Linux
-VITE_SITE_URL=https://Lavender695.github.io/personal-website npm run build
-```
-
-```powershell
-# PowerShell
-$env:VITE_SITE_URL = 'https://Lavender695.github.io/personal-website'
-npm run build
-```
-
-`npm run check:dist` 会通过本地静态服务检查构建产物的资源路径。
+工作流会设置 `VITE_SITE_URL`，为分享卡片生成完整的 Open Graph 链接。`npm run check:dist` 会通过本地静态服务检查构建产物的资源路径。
 
 ## 内容与素材维护
 
