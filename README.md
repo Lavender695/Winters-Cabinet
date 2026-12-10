@@ -27,7 +27,7 @@ VITE_SITE_URL=https://<user>.github.io/<repo> npm run build
 
 ## 当前可体验
 
-- 书房物件导航、拆信弹窗、Projects 三份卷宗
+- 书房物件导航、拆信弹窗、Projects 三份卷宗（寻星、Blogsite、Bilibili 编辑器工作）
 - Life 页的收藏墙：同一天的照片归为一条（一张主图 + 同日小图），沿中轴左右交替、按日期倒序；位置与正文写在 `notes.txt`，点开看大图
 - Digital Garden 到 Blogsite 的真实链接
 - `Ctrl/Cmd + K` 快捷导航与搜索

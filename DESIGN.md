@@ -29,7 +29,7 @@ Winter Li 的私人数字书房：兼具古典纸品的可触感与现代工程�
 
 - 已知身份、教育、实习、技术兴趣来自用户任务简报。Bilibili 案例只写公开、概念性的技术工作，不披露内部实现或虚构成果。
 - Blogsite 是 VitePress Markdown 学习笔记站，源码见 [配置](https://github.com/Lavender695/Blogsite/blob/master/docs/.vitepress/config.mts) 与 [文章目录](https://github.com/Lavender695/Blogsite/tree/master/docs/src)。它有自动侧栏与本地搜索；尚无证据表明它实现双向链接或文章版本史。
-- Online Note Platform 的 [编辑器配置](https://github.com/Lavender695/Online-Note-Platform/blob/master/src/components/editor-kit.tsx) 和 [AI API](https://github.com/Lavender695/Online-Note-Platform/blob/master/src/app/api/ai/route.ts) 可作为已实现能力展示。其 [Yjs 笔记 Hook](https://github.com/Lavender695/Online-Note-Platform/blob/master/src/hooks/use-notes.ts) 使用 IndexedDB 本地持久化；目前不得宣称多人实时协作已经完成。
+- 寻星使用 Plate 编辑器、Yjs/IndexedDB 本地保存、Clerk 登录、Supabase 云端笔记及当前文档的 AI 辅助。卷宗内容以现有项目和[公开演示](https://xunxing.vercel.app/)为准；其源码仓库目前私有，不展示源码入口。
 - 缺少真实肖像、旅行、摄影或私人收藏资料时，使用清楚标记的示例内容或留空征集，不伪造经历。
 
 ## Initial review target

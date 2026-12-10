@@ -21,9 +21,9 @@
 | Project | Verified implementation | Link strategy |
 | --- | --- | --- |
 | Blogsite | VitePress Markdown 站、自动侧栏、本地搜索、前端学习内容 | 指向[线上博客](https://lavender695.github.io/Blogsite/)与[源码](https://github.com/Lavender695/Blogsite) |
-| Online Note Platform | Next.js、Plate 富文本编辑器、Supabase 笔记、Yjs + IndexedDB 本地持久化、三模式 AI API | 项目卷宗指向[演示](https://online-note-platform.vercel.app/)与[源码](https://github.com/Lavender695/Online-Note-Platform) |
+| 寻星 | Next.js、Plate 富文本编辑器、Clerk 登录、Yjs + IndexedDB 本地保存、Supabase 云端笔记与 AI 辅助 | 项目卷宗指向[公开演示](https://xunxing.vercel.app/)；源码仓库目前私有，不放公开源码链接 |
 
-Online Note Platform 的 `EditorKit` 中 Collaboration 仅有注释，因此多人实时协作不列为已验证功能。
+寻星由 Online Note Platform 演进而来。展示页使用现名与当前实现；不把私有源码链接当作访客可用的入口，也不把仍在完善的能力描述为最终方案。
 
 ## Quality gates
 
