@@ -7,5 +7,6 @@ import './enhancements.css'
 import './art-direction.css'
 import './typography.css'
 import './life-redesign.css'
+import './mobile-pages.css'
 
 createRoot(document.getElementById('root')!).render(<React.StrictMode><App /></React.StrictMode>)

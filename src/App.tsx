@@ -64,25 +64,35 @@ function App() {
   const [page, setPage] = useState<Page>(pageFromHash)
   const [projectId, setProjectId] = useState('xunxing')
   const [paletteOpen, setPaletteOpen] = useState(false)
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [lightbox, setLightbox] = useState<CollectionPhoto | null>(null)
   const lightboxRef = useRef<HTMLDialogElement>(null)
   const [sampleBlock, setSampleBlock] = useState<'heading' | 'paragraph' | 'quote'>('paragraph')
   const [scrollProgress, setScrollProgress] = useState(0)
   const searchRef = useRef<HTMLInputElement>(null)
+  const mobileMenuRef = useRef<HTMLElement>(null)
   const project = projects.find(p => p.id === projectId)!
   const filtered = useMemo(() => [...pages, ...projects.map(p => ({ id: p.id, label: p.title, cn: '项目卷宗', mark: p.number }))].filter(p => `${p.label} ${p.cn}`.toLowerCase().includes(query.toLowerCase())), [query])
 
   useEffect(() => {
-    const onHash = () => { setPage(pageFromHash()); window.scrollTo({ top: 0, behavior: 'instant' }) }
+    const onHash = () => { setPage(pageFromHash()); setMobileMenuOpen(false); window.scrollTo({ top: 0, behavior: 'instant' }) }
     const onKey = (event: KeyboardEvent) => {
-      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); setPaletteOpen(open => !open) }
-      if (event.key === 'Escape') setPaletteOpen(false)
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); setMobileMenuOpen(false); setPaletteOpen(open => !open) }
+      if (event.key === 'Escape') { setPaletteOpen(false); setMobileMenuOpen(false) }
     }
     window.addEventListener('hashchange', onHash); window.addEventListener('keydown', onKey)
     return () => { window.removeEventListener('hashchange', onHash); window.removeEventListener('keydown', onKey) }
   }, [])
   useEffect(() => { if (paletteOpen) searchRef.current?.focus() }, [paletteOpen])
+  useEffect(() => {
+    if (!mobileMenuOpen) return
+    const closeOnOutsideClick = (event: PointerEvent) => {
+      if (!mobileMenuRef.current?.contains(event.target as Node)) setMobileMenuOpen(false)
+    }
+    document.addEventListener('pointerdown', closeOnOutsideClick)
+    return () => document.removeEventListener('pointerdown', closeOnOutsideClick)
+  }, [mobileMenuOpen])
   useEffect(() => {
     const nav = document.querySelector<HTMLElement>('.chapter-nav')
     const active = nav?.querySelector<HTMLElement>('button.active')
@@ -115,17 +125,24 @@ function App() {
     if (!lightbox && dialog.open) dialog.close()
   }, [lightbox])
 
-  function navigate(next: Page) { location.hash = `/${next}`; setPage(next) }
+  function navigate(next: Page) { location.hash = `/${next}`; setPage(next); setMobileMenuOpen(false) }
   function selectResult(id: string) { if (pages.some(p => p.id === id)) navigate(id as Page); else { setProjectId(id); navigate('projects') }; setPaletteOpen(false); setQuery('') }
 
   return <div className={`site page-${page}`}>
     <CursorStardust />
     {page !== 'home' && <div className="ambience" aria-hidden="true" />}
     <div className="reading-progress" style={{ transform: `scaleX(${scrollProgress})` }} aria-hidden="true" />
-    <header className="site-header">
+    <header className="site-header" ref={mobileMenuRef}>
       <a className="wordmark" href="#/home" aria-label="Winter's Cabinet 首页"><span className="wordmark-w">W</span><span className="wordmark-text">WINTER'S<br/><em>CABINET</em></span></a>
       <nav className="chapter-nav" aria-label="主导航">{pages.map(p => <button key={p.id} className={page === p.id ? 'active' : ''} onClick={() => navigate(p.id)}><span>{p.mark}</span>{p.label}</button>)}</nav>
-      <div className="header-actions"><button className="header-action" onClick={() => setPaletteOpen(true)} aria-label="打开搜索与快捷导航">SEARCH <kbd>⌘ K</kbd></button></div>
+      <div className="header-actions">
+        <button className="header-action" onClick={() => setPaletteOpen(true)} aria-label="打开搜索与快捷导航">SEARCH <kbd>⌘ K</kbd></button>
+        <button className="mobile-menu-toggle" type="button" aria-expanded={mobileMenuOpen} aria-controls="mobile-site-menu" aria-label={mobileMenuOpen ? '关闭页面菜单' : '打开页面菜单'} onClick={() => setMobileMenuOpen(open => !open)}>{mobileMenuOpen ? 'CLOSE' : 'MENU'} <span aria-hidden="true">{mobileMenuOpen ? '×' : '☰'}</span></button>
+      </div>
+      <nav className="mobile-menu" id="mobile-site-menu" aria-label="移动端页面导航" hidden={!mobileMenuOpen}>
+        {pages.map(p => <button key={p.id} type="button" className={page === p.id ? 'active' : ''} aria-current={page === p.id ? 'page' : undefined} onClick={() => navigate(p.id)}><small>{p.mark}</small><span>{p.label}</span><em>{p.cn}</em></button>)}
+        <button className="mobile-menu-search" type="button" onClick={() => { setMobileMenuOpen(false); setPaletteOpen(true) }}><span>⌕</span> Search the cabinet</button>
+      </nav>
     </header>
     {page === 'home' ? <main className="home-main">
       <div className="home-overline">A PRIVATE DIGITAL SPACE <span>·</span> CHONGQING, CHINA</div>
@@ -144,7 +161,7 @@ function App() {
       <div className="home-bottom"><span>AN OPEN CABINET OF IDEAS & MEMORIES</span><button onClick={() => navigate('contact')}>CONTACT WINTER <span>↗</span></button><span>MADE WITH CURIOSITY & CARE</span></div>
     </main> : null}
     {page === 'projects' ? <main className="interior projects-page"><div className="interior-kicker">THE CABINET / NO. 02 / ARCHIVE</div><div className="interior-heading"><div><span className="script-label">From the archive</span><h1>Project <em>Dossiers</em></h1><p>把问题、尝试与取舍，逐页留在这里。</p></div><img src={dossier.src} srcSet={dossier.srcSet} sizes="(max-width: 700px) 140px, 265px" loading="lazy" alt=""/></div><div className="archive-layout"><aside className="archive-index"><div className="index-heading">CONTENTS <span>001 — 003</span></div>{projects.map(p => <button key={p.id} onClick={() => setProjectId(p.id)} className={projectId === p.id ? 'selected' : ''}><small>{p.number}</small><strong>{p.title}</strong><span>{p.subtitle}</span></button>)}<div className="archive-note">Forthcoming<br/><span>AI Agents · Creative Coding</span><p>新的研究会在成熟后收入卷宗。</p></div></aside><article className="project-paper" key={project.id}><div className="paper-top"><span>WINTER LI / SELECTED WORK</span><span>{project.number.toUpperCase()}</span></div><div className="paper-title"><span>{project.status}</span><h2>{project.title}</h2><i>{project.subtitle}</i></div><p className="project-summary">{project.summary}</p><div className="paper-divider">✦</div><section><h3><span>01</span> Project note <small>项目背景</small></h3><p>{project.background}</p></section><section><h3><span>02</span> Composition <small>技术架构</small></h3><ul className="architecture-list">{project.architecture.map(item => <li key={item}>{item}</li>)}</ul></section><section><h3><span>03</span> Working through <small>技术难点</small></h3><ul>{project.challenges.map(item => <li key={item}>{item}</li>)}</ul></section><section className="reflection"><h3><span>04</span> Marginalia <small>复盘与边界</small></h3><p>{project.reflection}</p></section>{project.id === 'xunxing' && <section className="editor-study"><div className="study-heading"><div><span>INTERACTIVE STUDY / 01</span><h3>Document anatomy <small>文档结构示意</small></h3></div><p>这是本站制作的交互示意，并非原项目运行画面。</p></div><div className="study-controls" role="group" aria-label="选择文档块类型">{(['heading','paragraph','quote'] as const).map(type => <button key={type} className={sampleBlock === type ? 'selected' : ''} onClick={() => setSampleBlock(type)}>{type}</button>)}</div><div className="study-preview"><div className="study-tree"><span>document</span><span>└─ {sampleBlock}</span><span>   └─ text</span></div><div className={`study-render study-${sampleBlock}`}>{sampleBlock === 'heading' ? 'Thoughts take shape' : sampleBlock === 'quote' ? '“A place for thoughts to take shape.”' : 'A place for thoughts to take shape.'}</div></div></section>}<div className="paper-links">{project.links.length ? project.links.map(link => <a key={link.href} href={link.href} target="_blank" rel="noreferrer">{link.label} ↗</a>) : <span>公开资料整理中</span>}</div><div className="paper-bottom">A STUDY IN PROCESS <span>✦</span> WINTER'S CABINET</div></article></div></main> : null}
-    {page !== 'home' && page !== 'projects' ? <main className={`interior simple-page ${page === 'life' ? 'life-shell' : ''}`} key={page}><div className="interior-kicker">THE CABINET / {pages.find(p => p.id === page)?.mark}</div><span className="script-label">{page === 'life' ? 'Collected moments' : 'A page from the cabinet'}</span><h1>{pages.find(p => p.id === page)?.label}</h1>{page === 'garden' ? <div className="simple-paper"><h2>一座正在生长的花园</h2><p>公开笔记已经在 Blogsite 整理成册。你可以按 React、Vue3、JavaScript、工程化与计算机基础阅读，也可以使用博客的本地搜索。</p><a href="https://lavender695.github.io/Blogsite/" target="_blank" rel="noreferrer">进入 Blogsite 阅读 ↗</a><a href="https://github.com/Lavender695/Blogsite" target="_blank" rel="noreferrer">查看源码 ↗</a><small>本站内的双向链接、知识图谱与版本历史仍在规划中。</small></div> : null}{page === 'about' ? <div className="simple-paper about-paper"><figure className="about-portrait"><img src={aboutWinter800} srcSet={`${aboutWinter400} 400w, ${aboutWinter800} 800w, ${aboutWinterFull} 1122w`} sizes="(max-width: 700px) 70vw, 300px" width="1122" height="1402" alt="Winter 在上海外滩夜景前的留影"/><figcaption>WINTER LI · A MOMENT IN SHANGHAI</figcaption></figure><div className="about-copy"><h2>Dear visitor,</h2>
+    {page !== 'home' && page !== 'projects' ? <main className={`interior simple-page ${page === 'life' ? 'life-shell' : ''}`} key={page}><div className="interior-kicker">THE CABINET / {pages.find(p => p.id === page)?.mark}</div><span className="script-label">{page === 'life' ? 'Collected moments' : 'A page from the cabinet'}</span><h1>{pages.find(p => p.id === page)?.label}</h1>{page === 'garden' ? <div className="simple-paper"><h2>一座正在生长的花园</h2><p>公开笔记已经在 Blogsite 整理成册。你可以按 React、Vue3、JavaScript、工程化与计算机基础阅读，也可以使用博客的本地搜索。</p><a href="https://lavender695.github.io/Blogsite/" target="_blank" rel="noreferrer">进入 Blogsite 阅读 ↗</a><a href="https://github.com/Lavender695/Blogsite" target="_blank" rel="noreferrer">查看源码 ↗</a><small>本站内的双向链接、知识图谱与版本历史仍在规划中。</small></div> : null}{page === 'about' ? <div className="simple-paper about-paper"><div className="about-copy"><h2>Dear visitor,</h2>
     
     <p>很感激你点开我的网站！</p>
     <p>我是李雯婷，也可以叫我 Winter Li，是一名28届本科生，来自重庆邮电大学，计算机科学与技术专业。致力于让技术为真实的价值服务。</p>
@@ -153,7 +170,7 @@ function App() {
     <p>技术之外，我喜欢绘画、番剧、游戏、阅读、音乐、旅行等。关于未来嘛，我有很多梦想呀……或许某天会实现的。欢迎与我交流。</p>
     <a href="https://github.com/Lavender695" target="_blank" rel="noreferrer">拜访我的 GitHub </a>
     
-    </div></div> : null}{page === 'life' ? <LifeGallery entries={collection} onPhotoOpen={setLightbox} /> : null}{page === 'contact' ? <div className="simple-paper"><h2>Leave a note</h2><p className="contact-verse">海内存知己，天涯若比邻。</p><a href="https://github.com/Lavender695" target="_blank" rel="noreferrer">GitHub · Lavender695 ↗</a><a href="https://juejin.cn/user/4308315289960251" target="_blank" rel="noreferrer">稀土掘金 ↗</a></div> : null}</main> : null}
+    </div><figure className="about-portrait"><img src={aboutWinter800} srcSet={`${aboutWinter400} 400w, ${aboutWinter800} 800w, ${aboutWinterFull} 1122w`} sizes="(max-width: 700px) 70vw, 300px" width="1122" height="1402" alt="Winter 在上海外滩夜景前的留影"/><figcaption>WINTER LI · A MOMENT IN SHANGHAI</figcaption></figure></div> : null}{page === 'life' ? <LifeGallery entries={collection} onPhotoOpen={setLightbox} /> : null}{page === 'contact' ? <div className="simple-paper"><h2>Leave a note</h2><p className="contact-verse">海内存知己，天涯若比邻。</p><a href="https://github.com/Lavender695" target="_blank" rel="noreferrer">GitHub · Lavender695 ↗</a><a href="https://juejin.cn/user/4308315289960251" target="_blank" rel="noreferrer">稀土掘金 ↗</a></div> : null}</main> : null}
     <dialog className="lightbox" ref={lightboxRef} aria-label="收藏照片" onClose={() => setLightbox(null)} onClick={event => { if (event.target === event.currentTarget) setLightbox(null) }}>{lightbox && <figure><img src={lightbox.src} srcSet={lightbox.srcSet} sizes="(max-width: 700px) 92vw, 1100px" width={lightbox.width} height={lightbox.height} alt={lightbox.alt}/><figcaption><span>{lightbox.caption}</span><button type="button" onClick={() => setLightbox(null)}>CLOSE ✕</button></figcaption></figure>}</dialog>
     <footer className="site-footer"><span>WINTER'S CABINET © 2026</span><span>CODE & CURIOSITY, PRESSED INTO PAPER</span><button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>BACK TO TOP ↑</button></footer>
     {paletteOpen && <div className="palette-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) setPaletteOpen(false) }}><div className="palette" role="dialog" aria-modal="true" aria-label="快捷导航"><div className="palette-search"><span>⌕</span><input ref={searchRef} value={query} onChange={e => setQuery(e.target.value)} placeholder="Search the cabinet..."/><kbd>ESC</kbd></div><div className="palette-list">{filtered.map(item => <button key={item.id} onClick={() => selectResult(item.id)}><small>{item.mark}</small><span>{item.label}<em>{item.cn}</em></span><b>↗</b></button>)}{filtered.length === 0 && <p>没有找到对应的藏品。</p>}</div><div className="palette-foot">PRESS CTRL / ⌘ + K TO RETURN ANYTIME</div></div></div>}
