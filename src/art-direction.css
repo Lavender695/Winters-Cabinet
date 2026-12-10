@@ -324,27 +324,23 @@
   margin: 12px auto;
   padding: 21px 24px 20px;
   border: 0;
-  background: #faf4e9 url('./assets/stamp-paper.svg') center / 100% 100% no-repeat;
-  background-blend-mode: multiply;
+  background: url('./assets/home-stamp-paper.svg') center / 100% 100% no-repeat;
   filter: drop-shadow(3px 6px 6px rgba(49, 73, 78, .23));
   transition: transform .3s ease, filter .3s ease;
 }
 
 .archive-index button:nth-of-type(2) {
-  background-color: #e8eee7;
   transform: translateX(9px) rotate(2deg);
 }
 
 .archive-index button:nth-of-type(3) {
-  background-color: #f4e9e9;
   transform: translateX(-4px) rotate(-2deg);
 }
 
 .archive-index button:hover,
 .archive-index button.selected {
   padding-left: 24px;
-  background-color: #fff9ec;
-  background-image: url('./assets/stamp-paper.svg');
+  background: url('./assets/home-stamp-paper.svg') center / 100% 100% no-repeat;
   filter: drop-shadow(6px 10px 8px rgba(49, 73, 78, .31));
 }
 
@@ -353,7 +349,7 @@
 }
 
 .archive-index button small {
-  color: var(--rose-ink);
+  color: #7e898b;
   font-size: 9px;
 }
 

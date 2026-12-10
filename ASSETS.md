@@ -28,8 +28,7 @@
 | `src/assets/hellebore.webp` | 官方内置 imagegen | Prompt D | 已生成、转 WebP，保留透明通道 |
 | `src/assets/notebook.webp` | 官方内置 imagegen | Prompt E | 已生成、转 WebP，保留透明通道 |
 | `src/assets/art-nouveau-hellebore.webp` | 官方内置 imagegen | Prompt F | 已生成、转 WebP，保留透明通道 |
-| `src/assets/stamp-paper.svg` | 本项目原创 SVG | 模切邮票边、玫瑰色外线、旧金色内线 | 已完成 |
-| `src/assets/home-stamp-paper.svg` | 本项目原创 SVG | 首页三张邮票：细齿孔、纸纤维、低饱和蓝灰油墨线；替代首页原有亮色边框 | 已完成 |
+| `src/assets/home-stamp-paper.svg` | 本项目原创 SVG | 首页与 Projects 共用的邮票纸：细齿孔、纸纤维、低饱和蓝灰油墨线 | 已完成 |
 | `src/assets/ticket-paper.svg` | 本项目原创 SVG | 首页收藏票签：柔和纸色、侧边冲孔、细纸纹与克制的蓝灰印线 | 已更新 |
 | `public/favicon.svg` | 本项目原创 SVG | 纸片 + 衬线 W + 旧金/旧玫瑰双线 | 已完成 |
 | `public/og.jpg` | `previews/home-desktop.png` 裁切 | 1200×630，由脚本生成 | 已完成 |
