@@ -266,7 +266,6 @@
 }
 
 .projects-page::before {
-  background-image: url('./assets/projects-botanical-620.webp');
   width: 310px;
   height: 465px;
   left: -118px;
@@ -276,7 +275,6 @@
 }
 
 .projects-page::after {
-  background-image: url('./assets/projects-botanical-620.webp');
   width: 290px;
   height: 435px;
   right: -120px;
@@ -583,7 +581,6 @@
 
   .projects-page::before,
   .projects-page::after {
-    background-image: url('./assets/projects-botanical-400.webp');
     width: 175px;
     height: 260px;
     opacity: .38;
