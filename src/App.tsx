@@ -65,7 +65,6 @@ function App() {
   const [projectId, setProjectId] = useState('xunxing')
   const [paletteOpen, setPaletteOpen] = useState(false)
   const [query, setQuery] = useState('')
-  const [letterOpen, setLetterOpen] = useState(false)
   const [lightbox, setLightbox] = useState<CollectionPhoto | null>(null)
   const lightboxRef = useRef<HTMLDialogElement>(null)
   const [sampleBlock, setSampleBlock] = useState<'heading' | 'paragraph' | 'quote'>('paragraph')
@@ -78,7 +77,7 @@ function App() {
     const onHash = () => { setPage(pageFromHash()); window.scrollTo({ top: 0, behavior: 'instant' }) }
     const onKey = (event: KeyboardEvent) => {
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); setPaletteOpen(open => !open) }
-      if (event.key === 'Escape') { setPaletteOpen(false); setLetterOpen(false) }
+      if (event.key === 'Escape') setPaletteOpen(false)
     }
     window.addEventListener('hashchange', onHash); window.addEventListener('keydown', onKey)
     return () => { window.removeEventListener('hashchange', onHash); window.removeEventListener('keydown', onKey) }
@@ -116,7 +115,7 @@ function App() {
     if (!lightbox && dialog.open) dialog.close()
   }, [lightbox])
 
-  function navigate(next: Page) { location.hash = `/${next}`; setPage(next); setLetterOpen(false) }
+  function navigate(next: Page) { location.hash = `/${next}`; setPage(next) }
   function selectResult(id: string) { if (pages.some(p => p.id === id)) navigate(id as Page); else { setProjectId(id); navigate('projects') }; setPaletteOpen(false); setQuery('') }
 
   return <div className={`site page-${page}`}>
@@ -139,7 +138,7 @@ function App() {
         <button className="object object-book" onClick={() => navigate('garden')} aria-label="走进数字花园"><img src={notebook.src} srcSet={notebook.srcSet} sizes="(max-width: 700px) 53vw, 26vw" width={notebook.width} height={notebook.height} alt="蓝色花卉精装笔记本"/><span className="object-label"><b>03</b><strong>Digital Garden</strong><small>阅读笔记 →</small></span></button>
         <button className="object object-envelope" onClick={() => navigate('about')} aria-label="打开关于 Winter 的信封"><img src={envelope.src} srcSet={envelope.srcSet} sizes="(max-width: 700px) 56vw, 26vw" width={envelope.width} height={envelope.height} alt="带有 W 火漆和丝带的信封"/><span className="object-label"><b>04</b><strong>About Winter</strong><small>拆一封信 →</small></span></button>
         <img className="botanical" src={hellebore.src} srcSet={hellebore.srcSet} sizes="(max-width: 700px) 36vw, 13vw" alt="冬季铁筷子花与勿忘我植物标本"/>
-        <article className="center-letter"><div className="letter-rule">✦ &nbsp; A NOTE FROM THE DESK &nbsp; ✦</div><div className="letter-monogram">W</div><p className="letter-greeting">Dear visitor,</p><p>Heyyyy，我是 Winter Li。<br/>用代码书写成长，用 AI 延伸能力。</p><p>请随意翻阅这里的每一页笔记，给我一个被看见的机会。</p><button className="letter-link" onClick={() => setLetterOpen(true)}>READ THE LETTER <span>↗</span></button><div className="letter-signature">Winter</div></article>
+        <article className="center-letter"><div className="letter-rule">✦ &nbsp; A NOTE FROM THE DESK &nbsp; ✦</div><div className="letter-monogram">W</div><p className="letter-greeting">Dear visitor,</p><p>Heyyyy，我是 Winter Li。<br/>用代码书写成长，用 AI 延伸能力。</p><p>请随意翻阅这里的每一页笔记，给我一个被看见的机会。</p><div className="letter-signature">Winter</div></article>
         <button className="scene-ticket ticket-life" onClick={() => navigate('life')}><span>V · SMALL TREASURES</span><strong>THE COLLECTION</strong><small>翻开私人相册 ↗</small></button>
       </div>
       <div className="home-bottom"><span>AN OPEN CABINET OF IDEAS & MEMORIES</span><button onClick={() => navigate('contact')}>CONTACT WINTER <span>↗</span></button><span>MADE WITH CURIOSITY & CARE</span></div>
@@ -154,10 +153,9 @@ function App() {
     <p>技术之外，我喜欢绘画、番剧、游戏、阅读、音乐、旅行等。关于未来嘛，我有很多梦想呀……或许某天会实现的。欢迎与我交流。</p>
     <a href="https://github.com/Lavender695" target="_blank" rel="noreferrer">拜访我的 GitHub </a>
     
-    </div></div> : null}{page === 'life' ? <LifeGallery entries={collection} onPhotoOpen={setLightbox} /> : null}{page === 'contact' ? <div className="simple-paper"><h2>Leave a note</h2><p>关于项目、创意合作或一场有趣的技术讨论，欢迎从公开渠道联系。</p><a href="https://github.com/Lavender695" target="_blank" rel="noreferrer">GitHub · Lavender695 ↗</a></div> : null}</main> : null}
+    </div></div> : null}{page === 'life' ? <LifeGallery entries={collection} onPhotoOpen={setLightbox} /> : null}{page === 'contact' ? <div className="simple-paper"><h2>Leave a note</h2><p className="contact-verse">海内存知己，天涯若比邻。</p><a href="https://github.com/Lavender695" target="_blank" rel="noreferrer">GitHub · Lavender695 ↗</a></div> : null}</main> : null}
     <dialog className="lightbox" ref={lightboxRef} aria-label="收藏照片" onClose={() => setLightbox(null)} onClick={event => { if (event.target === event.currentTarget) setLightbox(null) }}>{lightbox && <figure><img src={lightbox.src} srcSet={lightbox.srcSet} sizes="(max-width: 700px) 92vw, 1100px" width={lightbox.width} height={lightbox.height} alt={lightbox.alt}/><figcaption><span>{lightbox.caption}</span><button type="button" onClick={() => setLightbox(null)}>CLOSE ✕</button></figcaption></figure>}</dialog>
     <footer className="site-footer"><span>WINTER'S CABINET © 2026</span><span>CODE & CURIOSITY, PRESSED INTO PAPER</span><button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>BACK TO TOP ↑</button></footer>
-    {letterOpen && <div className="overlay" onMouseDown={e => { if (e.target === e.currentTarget) setLetterOpen(false) }}><div className="opened-letter" role="dialog" aria-modal="true" aria-label="Winter 的信"><button className="close" onClick={() => setLetterOpen(false)} aria-label="关闭">×</button><span className="letter-rule">A LETTER FROM WINTER</span><h2>To the curious wanderer,</h2><p>你好，我是 Winter。这里既是一间私人书房，也是一份仍在写作中的作品集。</p><p>我喜欢研究复杂的编辑器如何变得自然，也喜欢让代码拥有一点手工制作的温度。欢迎从项目卷宗开始，或者沿着花园的小路随意走走。</p><p className="letter-signature">Winter</p><button className="letter-link" onClick={() => navigate('projects')}>OPEN THE DOSSIERS ↗</button></div></div>}
     {paletteOpen && <div className="palette-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) setPaletteOpen(false) }}><div className="palette" role="dialog" aria-modal="true" aria-label="快捷导航"><div className="palette-search"><span>⌕</span><input ref={searchRef} value={query} onChange={e => setQuery(e.target.value)} placeholder="Search the cabinet..."/><kbd>ESC</kbd></div><div className="palette-list">{filtered.map(item => <button key={item.id} onClick={() => selectResult(item.id)}><small>{item.mark}</small><span>{item.label}<em>{item.cn}</em></span><b>↗</b></button>)}{filtered.length === 0 && <p>没有找到对应的藏品。</p>}</div><div className="palette-foot">PRESS CTRL / ⌘ + K TO RETURN ANYTIME</div></div></div>}
   </div>
 }

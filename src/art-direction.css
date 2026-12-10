@@ -296,6 +296,14 @@
   font-size: 15px;
 }
 
+.page-contact .simple-paper .contact-verse {
+  margin: 20px 0 28px;
+  color: #35505b;
+  font-size: clamp(21px, 2.5vw, 28px);
+  letter-spacing: .1em;
+  line-height: 1.8;
+}
+
 .archive-index {
   padding: 6px 0;
   border: 0;
