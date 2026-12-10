@@ -35,7 +35,7 @@
 | `public/og.jpg` | `previews/home-desktop.png` 裁切 | 1200×630，由脚本生成 | 已完成 |
 | `src/assets/about-winter.webp` | 用户提供的个人照片，经内置 imagegen 编辑 | 保留本人样貌与上海夜景，轻度改善曝光、噪点和色彩，清理左下角入镜人物；用于 About 页 | 已完成，另有 400/800px 响应式 WebP |
 
-About 肖像于 2026-12-09 用内置 imagegen 编辑用户在本次对话中提供的照片。生成的 PNG 位于 `C:/Users/lavender/.codex/generated_images/01a25b2f-73d7-7a12-9860-1caf4aff550c/exec-d98790c5-765e-4904-9737-4eb08b14a37f.png`，网站使用项目内的 WebP 副本。原提示词如下：
+About 肖像于 2026-12-09 用内置 imagegen 编辑用户在本次对话中提供的照片，网站使用项目内的 WebP 副本。原提示词如下：
 
 > Edit this exact personal photograph for the About page of a warm, vintage-paper styled personal website. Preserve the woman's real facial identity, facial features, natural skin texture, hairstyle, expression, white shirt, peace-sign hand, pose, and recognizable Shanghai Bund skyline/Oriental Pearl Tower. Make a restrained, realistic photographic retouch: reduce night noise and haze; improve facial exposure gently; recover highlight detail; balance purple/blue neon and warm skin tones; add subtle clarity without plastic smoothing. Remove the partial unrelated person intruding at the lower left edge, replacing that area naturally with continuation of dark river/background. Crop/recompose to a tasteful vertical portrait suitable for a 4:5 or 3:4 photographic print, eliminating excess blank sky while retaining the tower and city context. Do not invent or reshape facial features, hands, clothing, buildings, or add text, graphic frames, filters, stickers, or watermarks. It must still look like the same candid photo.
 

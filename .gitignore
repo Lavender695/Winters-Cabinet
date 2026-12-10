@@ -2,6 +2,9 @@ node_modules/
 dist/
 .playwright-cli/
 *.tsbuildinfo
+.env
+.env.*
+!.env.example
 
 # Collection originals stay local: they are full-resolution and may carry
 # EXIF/GPS. Only the processed WebP and the notes are committed.
